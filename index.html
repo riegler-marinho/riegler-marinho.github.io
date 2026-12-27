@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Riegler Marinho - Websites für kleine Betriebe in Wien</title>
+<meta name="description" content="Wir sind ein junges Paar in Wien und bauen Websites für Bäckereien, Grillrestaurants und Praxen. Bestellungen direkt, Panel inklusive. Erstellung 300 EUR, Wartung optional 29 EUR pro Monat.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@1,2&f[]=clash-display@600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#2e0712; --wine2:#3d0a18; --panel:#4d1222; --panel2:#5d1830;
+  --cream:#f7ead9; --cream-soft:#e9d3bd; --muted:#cfa58f; --line:#6e2438;
+  --rose:#eda07e; --rose2:#f2c094;
+  --gold:#a87b2f; --paprika:#c1441e; --sage:#7d8b6a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wine);color:var(--cream);
+  font-family:"Satoshi",system-ui,sans-serif;font-size:17px;line-height:1.6;
+  overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--rose);color:var(--wine)}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rose2);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%}
+.serif{font-family:"Zodiak",Georgia,serif;font-style:italic;font-weight:400}
+.display{font-family:"Clash Display","Satoshi",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(46,7,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:24px;padding-top:14px;padding-bottom:14px}
+.brand{margin-right:auto;text-decoration:none;line-height:1.15}
+.brand b{font-family:"Clash Display",sans-serif;font-weight:700;letter-spacing:.14em;font-size:1rem;text-transform:uppercase}
+.brand b i{font-family:"Zodiak",serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:var(--rose2);font-size:1.12em}
+.brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-top:2px}
+.topnav{display:flex;gap:24px}
+.topnav a{text-decoration:none;font-weight:700;font-size:.94rem;color:var(--cream-soft);padding:6px 0}
+.topnav a:hover{color:var(--rose2)}
+.langs{display:flex;align-items:center;gap:1px;font-weight:900;font-size:.86rem;letter-spacing:.05em}
+.langs button{background:none;border:0;padding:9px 7px;min-height:42px;color:var(--muted);border-radius:99px}
+.langs button:hover{color:var(--cream)}
+.langs button[aria-pressed="true"]{color:var(--wine);background:var(--rose2)}
+.langs i{font-style:normal;color:var(--line)}
+
+/* hero */
+.hero{position:relative;padding:74px 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(720px 460px at 82% 8%,rgba(237,160,126,.16),transparent 62%),
+             radial-gradient(560px 420px at 6% 88%,rgba(193,68,30,.12),transparent 60%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center}
+.hero-grid>*{min-width:0}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;
+  padding:8px 16px;max-width:100%;font-size:.83rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-soft);margin:0 0 30px}
+.hero-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rose)}
+h1{margin:0;line-height:.94}
+h1 .l1{display:block;font-family:"Zodiak",Georgia,serif;font-style:italic;font-weight:400;
+  font-size:clamp(2.5rem,5.6vw,4.4rem);color:var(--rose2)}
+h1 .l2{display:block;font-family:"Clash Display",sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:clamp(3.4rem,8.6vw,7rem);letter-spacing:.005em}
+h1 .l3{display:block;font-family:"Zodiak",Georgia,serif;font-style:italic;font-weight:400;
+  font-size:clamp(2.5rem,5.6vw,4.4rem)}
+h1 .l3 b{font-weight:400;color:var(--rose)}
+.lede{font-size:clamp(1.05rem,2vw,1.22rem);color:var(--cream-soft);max-width:34em;margin:30px 0 18px;line-height:1.65}
+.for-line{font-weight:700;color:var(--muted);margin:0 0 34px;font-size:1.02rem}
+.for-line .rot{color:var(--cream);font-family:"Zodiak",serif;font-style:italic;font-size:1.28em;font-weight:400;
+  display:inline-block;min-width:9.5em;transition:opacity .35s ease,transform .35s ease}
+.for-line .rot.swap{opacity:0;transform:translateY(8px)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.02em;
+  padding:16px 30px;min-height:56px;border-radius:99px;border:1px solid transparent;
+  transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--cream);color:var(--wine)}
+.btn.main:hover{background:var(--rose2)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--rose);color:var(--rose2)}
+.btn svg{width:20px;height:20px;flex:none}
+.hero-facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+.hero-facts span{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:.9rem;font-weight:700;color:var(--cream-soft)}
+.hero-facts b{color:var(--rose2)}
+
+/* phones */
+.phone{position:relative;border-radius:38px;background:#17030a;padding:10px;flex:none;
+  box-shadow:0 34px 60px rgba(0,0,0,.45),inset 0 0 0 1px #5a2436}
+.phone .screen{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:9/18.6;background:#000}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:34%;height:20px;
+  background:#17030a;border-radius:99px;z-index:3}
+.phone .ui{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:44px 16px 16px;color:#fff;
+  background:linear-gradient(transparent,rgba(10,2,5,.88))}
+.phone .ui b{display:block;font-family:"Clash Display",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:.98rem;line-height:1.2}
+.phone .ui small{display:block;color:#f0d9c4;font-size:.78rem;font-weight:700;margin-top:3px}
+.phone .ui .pill{display:inline-block;margin-top:10px;background:var(--cream);color:var(--wine);
+  font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.hero-phones{position:relative;display:flex;justify-content:center;align-items:flex-start;min-height:500px}
+.hero-phones .phone{width:min(195px,40vw);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.hero-phones .p-a{transform:rotate(-7deg) translateY(38px);z-index:1}
+.hero-phones .p-b{transform:rotate(3deg);margin-left:-56px;z-index:3;width:min(222px,44vw)}
+.hero-phones .p-c{transform:rotate(9deg) translateY(52px);margin-left:-56px;z-index:2}
+.hero-phones .phone:hover{transform:rotate(0deg) translateY(-8px) scale(1.03);z-index:5}
+.sticker{position:absolute;z-index:6;background:var(--rose);color:var(--wine);font-weight:900;
+  border-radius:99px;padding:10px 18px;font-size:.92rem;transform:rotate(-6deg);
+  box-shadow:0 14px 30px rgba(0,0,0,.35);right:2%;bottom:44px}
+.sticker .serif{font-size:1.15em}
+
+/* marquee */
+.marquee{margin-top:78px;background:var(--cream);color:var(--wine);transform:rotate(-1.1deg) scale(1.02);
+  overflow:hidden;padding:14px 0;border-block:1px solid var(--cream)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:"Clash Display",sans-serif;font-weight:600;text-transform:uppercase;
+  letter-spacing:.1em;font-size:1rem;padding:0 22px;white-space:nowrap}
+.marquee-track span i{font-family:"Zodiak",serif;font-style:italic;text-transform:none;color:var(--paprika);letter-spacing:0}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:104px 0 0}
+.sec-head{max-width:820px;margin-bottom:52px}
+.sec-k{font-size:.84rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:var(--rose);margin:0 0 16px}
+h2{margin:0;line-height:1.02;font-size:clamp(2.3rem,5vw,3.9rem);overflow-wrap:anywhere}
+h2 .display{display:block}
+h2 .serif{display:block;color:var(--rose2);font-size:.92em}
+.sec-sub{color:var(--cream-soft);max-width:40em;margin:22px 0 0;font-size:1.08rem}
+
+/* specialties */
+.spec-card{background:var(--panel);border:1px solid var(--line);border-radius:32px;padding:44px}
+.spec-pills{display:flex;flex-wrap:wrap;gap:12px}
+.spec-pills button{background:var(--wine2);color:var(--cream);border:1px solid var(--line);
+  border-radius:99px;padding:13px 24px;min-height:50px;font-weight:900;font-size:1rem;
+  transition:background .2s,color .2s,transform .2s,border-color .2s}
+.spec-pills button:hover{border-color:var(--rose);transform:translateY(-2px)}
+.spec-pills button[aria-pressed="true"]{background:var(--cream);color:var(--wine);border-color:var(--cream)}
+.spec-detail{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start;margin-top:40px;
+  border-top:1px solid var(--line);padding-top:36px}
+.spec-detail .num{font-family:"Zodiak",serif;font-style:italic;font-size:3.4rem;line-height:1;color:var(--rose)}
+.spec-detail h3{margin:0 0 10px;font-family:"Clash Display",sans-serif;text-transform:uppercase;
+  font-size:clamp(1.4rem,3vw,2rem);letter-spacing:.02em}
+.spec-detail p{margin:0;color:var(--cream-soft);max-width:44em;font-size:1.06rem}
+.spec-detail .where{margin-top:16px;font-weight:900;color:var(--rose2);font-size:.92rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* gallery */
+.phones-row{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;align-items:start}
+.phones-row a{text-decoration:none;display:block}
+.phones-row .phone{width:100%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.phones-row a:nth-child(odd) .phone{transform:rotate(-3.5deg)}
+.phones-row a:nth-child(even) .phone{transform:rotate(3.5deg) translateY(26px)}
+.phones-row a:hover .phone,.phones-row a:focus-visible .phone{transform:rotate(0) translateY(-6px)}
+.phones-row .cap{display:block;text-align:center;margin-top:34px;font-weight:900;font-size:.9rem;color:var(--cream-soft)}
+.phones-row a:nth-child(odd) .cap{margin-top:16px}
+.phones-row .cap small{display:block;color:var(--muted);font-weight:700;font-size:.8rem}
+
+/* cases */
+.case{border-radius:36px;padding:56px;margin-top:34px;overflow:hidden;position:relative}
+.case-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;position:relative;z-index:2}
+.case.flip .case-grid{grid-template-columns:.95fr 1.05fr}
+.case.flip .case-media{order:2}
+.case-media{display:flex;justify-content:center}
+.case-media .phone{width:min(290px,72vw)}
+.case-baq{background:#f3e7d3;color:#2a1d12}
+.case-baq .phone{transform:rotate(-5deg)}
+.case-baq .case-name{font-family:"Zodiak",serif;font-weight:400;font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.02}
+.case-baq .case-name em{color:var(--gold)}
+.case-soko{background:#1d1713;color:#f4e9d8}
+.case-soko .phone{transform:rotate(5deg)}
+.case-soko .case-name{font-family:"Clash Display",sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:clamp(2.4rem,5vw,3.8rem);line-height:1}
+.case-soko .case-name em{font-family:"Zodiak",serif;font-style:italic;font-weight:400;text-transform:none;color:var(--rose)}
+.case-lua{background:#e7e4d2;color:#2c2f22}
+.case-lua .phone{transform:rotate(-4deg)}
+.case-lua .case-name{font-family:"Zodiak",serif;font-style:italic;font-weight:400;font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.02}
+.case-lua .case-name em{color:var(--sage)}
+.case .phone{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.case:hover .phone{transform:rotate(0deg) translateY(-6px)}
+.case-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.case-num{font-family:"Zodiak",serif;font-style:italic;font-size:1.5rem}
+.case-place{font-size:.82rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;opacity:.72}
+.case-tag{margin-left:auto;font-size:.76rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;
+  border:1.5px solid currentColor;border-radius:99px;padding:6px 14px}
+.case h3{margin:0 0 18px}
+.case p.desc{margin:0 0 28px;max-width:36em;font-size:1.06rem;opacity:.88}
+.feats{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:0}
+.feats li{display:grid;grid-template-columns:1fr;gap:1px;padding:14px 0;border-top:1px solid rgba(128,96,64,.35)}
+.case-soko .feats li{border-top-color:rgba(244,233,216,.22)}
+.feats li:last-child{border-bottom:1px solid rgba(128,96,64,.35)}
+.case-soko .feats li:last-child{border-bottom-color:rgba(244,233,216,.22)}
+.feats b{font-weight:900}
+.feats span{opacity:.78;font-size:.97rem}
+.case-link{display:inline-flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;
+  border-radius:99px;padding:14px 26px;min-height:52px;transition:transform .2s,background .2s,color .2s}
+.case-link:hover{transform:translateY(-2px)}
+.case-link::after{content:"\2192"}
+.case-baq .case-link{background:#2a1d12;color:#f3e7d3}
+.case-baq .case-link:hover{background:var(--gold)}
+.case-soko .case-link{background:var(--paprika);color:#fff}
+.case-soko .case-link:hover{background:#d8542a}
+.case-lua .case-link{background:#2c2f22;color:#e7e4d2}
+.case-lua .case-link:hover{background:var(--sage)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:36px 32px;position:relative}
+.step .n{font-family:"Zodiak",serif;font-style:italic;font-size:3.6rem;line-height:1;color:var(--rose)}
+.step h3{font-family:"Clash Display",sans-serif;text-transform:uppercase;font-size:1.35rem;margin:18px 0 12px;letter-spacing:.02em}
+.step p{margin:0;color:var(--cream-soft)}
+
+/* duo */
+.duo{display:grid;grid-template-columns:1fr 1.15fr;gap:54px;align-items:start;
+  background:var(--panel);border:1px solid var(--line);border-radius:32px;padding:52px}
+.duo h2{font-size:clamp(2rem,3.6vw,3.1rem)}
+.duo p{color:var(--cream-soft);margin:0;font-size:1.12rem;line-height:1.7}
+.duo .sig{margin-top:26px;font-family:"Zodiak",serif;font-style:italic;font-size:1.6rem;color:var(--rose2)}
+
+/* offer */
+.offer-toggle{display:inline-flex;background:var(--wine2);border:1px solid var(--line);border-radius:99px;padding:5px;gap:4px;margin-bottom:30px;flex-wrap:wrap}
+.offer-toggle button{background:none;border:0;border-radius:99px;padding:12px 24px;min-height:48px;font-weight:900;color:var(--muted)}
+.offer-toggle button[aria-pressed="true"]{background:var(--cream);color:var(--wine)}
+.offer{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.offer-col{border-radius:32px;padding:44px}
+.offer-col.main{background:var(--cream);color:var(--wine)}
+.offer-col.side{background:var(--panel);border:1px solid var(--line);transition:opacity .3s,transform .3s}
+.offer-col.side.off{opacity:.45;transform:scale(.985)}
+.amount{font-family:"Clash Display",sans-serif;font-weight:700;font-size:clamp(3.2rem,6.5vw,4.8rem);line-height:1}
+.amount small{font-size:1.1rem;font-family:"Satoshi",sans-serif;font-weight:700;opacity:.65}
+.offer-col h3{margin:14px 0 24px;font-size:1.15rem;font-weight:900}
+.offer-col h3 .serif{font-size:1.25em}
+.offer-col ul{list-style:none;margin:0;padding:0}
+.offer-col li{padding:12px 0 12px 30px;position:relative;border-top:1px solid rgba(120,80,60,.3)}
+.offer-col.side li{border-top-color:var(--line);color:var(--cream-soft)}
+.offer-col li::before{content:"\2713";position:absolute;left:2px;top:12px;font-weight:900}
+.offer-col.main li::before{color:var(--paprika)}
+.offer-col.side li::before{color:var(--rose)}
+.offer-total{margin-top:26px;background:var(--wine2);border:1px dashed var(--line);border-radius:24px;
+  padding:24px 30px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.offer-total .t-label{font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.86rem;color:var(--muted)}
+.offer-total .t-value{font-family:"Zodiak",serif;font-style:italic;font-size:clamp(1.5rem,3.4vw,2.2rem);color:var(--rose2)}
+.honest{margin:26px 0 0;color:var(--cream-soft);max-width:54em}
+.honest b{color:var(--cream)}
+
+/* faq */
+.faq{display:grid;gap:14px;max-width:880px}
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.faq-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;
+  background:none;border:0;text-align:left;padding:24px 28px;min-height:64px;font-weight:900;font-size:1.08rem;color:var(--cream)}
+.faq-item button .plus{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--rose);
+  color:var(--rose2);display:grid;place-items:center;font-size:1.3rem;font-weight:400;transition:transform .3s}
+.faq-item.open button .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{margin:0;padding:0 28px 26px;color:var(--cream-soft);max-width:46em}
+
+/* contact */
+.contact{margin-top:104px;background:var(--cream);color:var(--wine);border-radius:40px 40px 0 0;padding:84px 0 92px}
+.contact .sec-k{color:var(--paprika)}
+.contact h2 .serif{color:var(--paprika)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact p.intro{color:#5d4038;max-width:30em;font-size:1.1rem}
+.direct{display:grid;gap:14px;margin-top:34px}
+.direct a{display:flex;justify-content:space-between;align-items:center;gap:14px;text-decoration:none;font-weight:900;
+  padding:20px 26px;border-radius:99px;min-height:62px;transition:transform .2s,background .2s}
+.direct a:hover{transform:translateY(-2px)}
+.direct a.wa{background:var(--wine);color:var(--cream)}
+.direct a.wa:hover{background:var(--panel2)}
+.direct a.call{border:1.5px solid #c9a68c;color:var(--wine)}
+.direct small{font-weight:700;opacity:.75}
+form{display:grid;gap:18px;background:#fff8ee;border:1px solid #e6d2b8;border-radius:32px;padding:36px}
+label{font-weight:900;font-size:.95rem;display:grid;gap:8px}
+input,select,textarea{background:#fff;border:1.5px solid #dec7ab;color:var(--wine);
+  padding:14px 18px;min-height:54px;width:100%;border-radius:16px}
+textarea{min-height:104px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#a98a72}
+form .btn{justify-content:center;background:var(--paprika);color:#fff;width:100%}
+form .btn:hover{background:#d8542a}
+.form-note{font-size:.92rem;color:#7a5c4c;margin:0;text-align:center}
+
+footer{background:var(--cream);color:#7a5c4c;padding:30px 0 46px;border-top:1px solid #e6d2b8;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .sig{font-family:"Clash Display",sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--wine);font-weight:700}
+footer .sig i{font-family:"Zodiak",serif;font-style:italic;text-transform:none;letter-spacing:0;color:var(--paprika)}
+
+@media (max-width:1020px){
+  .phones-row{grid-template-columns:repeat(3,1fr);gap:26px 18px}
+  .steps{grid-template-columns:1fr}
+  .step{display:grid;grid-template-columns:auto 1fr;gap:8px 26px}
+  .step h3{margin-top:8px}
+  .step p{grid-column:2}
+}
+@media (max-width:900px){
+  .topnav{display:none}
+  .brand small{display:none}
+  .brand b{font-size:.86rem}
+  .langs button{padding:8px 5px;font-size:.82rem}
+  .topbar .wrap{gap:10px;padding-top:12px;padding-bottom:12px}
+  .hero{padding-top:48px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:54px}
+  .hero-tag{font-size:.72rem;letter-spacing:.1em;border-radius:22px}
+  .hero-phones{min-height:0;padding-bottom:26px}
+  .hero-phones .p-a{transform:rotate(-7deg) translateY(26px)}
+  .hero-phones .p-c{transform:rotate(9deg) translateY(34px)}
+  .sticker{bottom:0;right:0}
+  section{padding-top:76px}
+  .spec-card{padding:30px 24px}
+  .spec-detail{grid-template-columns:1fr;gap:14px}
+  .case{padding:38px 26px;border-radius:30px}
+  .case-grid,.case.flip .case-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .case.flip .case-media{order:0}
+  .case-tag{margin-left:0}
+  .duo{grid-template-columns:minmax(0,1fr);gap:26px;padding:36px 28px}
+  .offer{grid-template-columns:minmax(0,1fr)}
+  .offer-col{padding:36px 28px}
+  .contact{margin-top:76px;padding:64px 0 72px}
+  .contact-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  form{padding:28px 22px}
+  .offer-toggle{display:flex;border-radius:28px}
+  .offer-toggle button{flex:1;padding:12px 10px;font-size:.95rem}
+  .wrap{padding:0 20px}
+}
+@media (max-width:560px){
+  .phones-row{grid-template-columns:repeat(2,1fr)}
+  .hero-phones .phone{width:31vw}
+  .hero-phones .p-b{width:38vw;margin-left:-26px}
+  .hero-phones .p-c{margin-left:-26px}
+  .phone{border-radius:28px;padding:7px}
+  .phone .screen{border-radius:22px}
+  .phone .ui{padding:34px 12px 12px}
+  .phone .ui b{font-size:.8rem}
+  .phone .ui small{font-size:.68rem}
+  .for-line .rot{min-width:0}
+}
+
+/* couple cards */
+section[id],article[id],.contact[id]{scroll-margin-top:88px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.person{background:var(--wine2);border:1px solid var(--line);border-radius:24px;padding:26px 24px}
+.person .p-name{font-family:"Clash Display",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:1.5rem;color:var(--cream);margin:0}
+.person .p-name.serif{text-transform:none;letter-spacing:0;color:var(--rose2);font-size:1.7rem}
+.person .p-role{margin:8px 0 12px;font-weight:900;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.person .p-text{margin:0;font-size:.98rem;line-height:1.6;color:var(--cream-soft)}
+.mobile-bar{display:none}
+
+/* mobile charm pass */
+@media (max-width:900px){
+  .wrap{padding:0 18px}
+  .topbar .wrap{gap:8px;padding-top:10px;padding-bottom:10px}
+  .brand b{font-size:.95rem;letter-spacing:.06em;white-space:nowrap}
+  .brand b i{font-size:1.08em}
+  .langs{background:var(--wine2);border:1px solid var(--line);border-radius:99px;padding:3px}
+  .langs i{display:none}
+  .langs button{padding:8px 8px;min-height:38px;min-width:38px;font-size:.8rem}
+  .hero{padding-top:42px}
+  .hero-grid{gap:46px}
+  .hero-tag{margin-bottom:24px;padding:8px 14px}
+  h1 .l1,h1 .l3{font-size:2.55rem}
+  h1 .l2{font-size:min(15.5vw,4.1rem)}
+  .lede{margin-top:24px;font-size:1.08rem}
+  .for-line{margin-bottom:28px}
+  .cta-row{display:grid;grid-template-columns:1fr;gap:12px}
+  .cta-row .btn{justify-content:center;min-height:58px;font-size:1.02rem}
+  .hero-facts{margin-top:24px;gap:8px}
+  .hero-facts span{padding:8px 14px;font-size:.86rem}
+  .hero-phones{padding:14px 4px 34px}
+  .hero-phones .phone{width:36vw;max-width:150px}
+  .hero-phones .p-b{width:45vw;max-width:185px;margin-left:-34px}
+  .hero-phones .p-c{margin-left:-34px}
+  .hero-phones .p-a{transform:rotate(-7deg) translateY(30px)}
+  .hero-phones .p-c{transform:rotate(9deg) translateY(38px)}
+  .sticker{bottom:2px;right:2%;font-size:.95rem;padding:11px 18px}
+  .marquee{margin-top:56px;padding:12px 0}
+  section{padding-top:68px}
+  .sec-head{margin-bottom:36px}
+  h2{font-size:clamp(2.35rem,10.5vw,3.1rem)}
+  .sec-sub{font-size:1.02rem;margin-top:18px}
+  .spec-card{padding:26px 18px;border-radius:28px}
+  .spec-pills{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;
+    margin:0 -18px;padding:2px 18px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .spec-pills::-webkit-scrollbar{display:none}
+  .spec-pills button{flex:none;scroll-snap-align:start;min-height:52px;padding:13px 22px}
+  .spec-detail{margin-top:24px;padding-top:28px;gap:10px}
+  .spec-detail .num{font-size:2.7rem}
+  .phones-row{gap:30px 14px}
+  .phones-row a:nth-child(even) .phone{transform:rotate(3.5deg) translateY(16px)}
+  .phones-row .cap,.phones-row a:nth-child(odd) .cap{margin-top:22px;font-size:.88rem}
+  .case{padding:34px 22px;margin-top:26px}
+  .case-grid,.case.flip .case-grid{gap:34px}
+  .case-media .phone{width:min(265px,70vw)}
+  .case-baq .case-name,.case-soko .case-name,.case-lua .case-name{font-size:2.55rem}
+  .case-meta{gap:8px;margin-bottom:16px}
+  .case p.desc{font-size:1.02rem;margin-bottom:22px}
+  .feats{margin-bottom:26px}
+  .feats li{padding:13px 0}
+  .case-link{display:flex;justify-content:center;width:100%;min-height:56px}
+  .step{padding:28px 24px;border-radius:26px}
+  .step .n{font-size:2.9rem}
+  .duo{padding:34px 22px;border-radius:28px}
+  .duo p{font-size:1.05rem}
+  .people{grid-template-columns:1fr;gap:14px;margin-top:26px}
+  .person{padding:24px 22px}
+  .offer-toggle button{min-height:52px}
+  .offer-col{padding:34px 24px;border-radius:28px}
+  .offer-total{padding:22px 24px}
+  .faq-item button{padding:22px 22px;min-height:60px;font-size:1.02rem}
+  .faq-a p{padding:0 22px 24px}
+  .contact{margin-top:68px;border-radius:32px 32px 0 0;padding:58px 0 64px}
+  .direct a{min-height:60px;padding:18px 22px}
+  body{padding-bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mobile-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:70;
+    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(46,7,18,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .mobile-bar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:54px;border-radius:99px;text-decoration:none;font-weight:900;font-size:1rem}
+  .mobile-bar a.wa{background:var(--cream);color:var(--wine);flex:1.5}
+  .mobile-bar a.price{border:1px solid var(--line);color:var(--cream)}
+  .mobile-bar svg{width:20px;height:20px;flex:none}
+}
+@media (max-width:380px){
+  .brand b{font-size:.86rem}
+  .langs button{padding:8px 6px;min-width:34px;font-size:.76rem}
+  .hero-phones .p-b{margin-left:-28px}
+  .hero-phones .p-c{margin-left:-28px}
+  .direct a{flex-direction:column;align-items:flex-start;gap:2px;border-radius:26px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><b><i>Riegler</i> Marinho</b><small data-i18n="brand_sub">Websites aus Wien</small></a>
+    <nav class="topnav" aria-label="Navigation">
+      <a href="#leistungen" data-i18n="nav_spec">Leistungen</a>
+      <a href="#arbeiten" data-i18n="nav_cases">Arbeiten</a>
+      <a href="#preis" data-i18n="nav_offer">Preis</a>
+      <a href="#faq" data-i18n="nav_faq">Fragen</a>
+      <a href="#kontakt" data-i18n="nav_contact">Kontakt</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Sprache / Language / Gjuha / Jezik">
+      <button type="button" data-lang="de" aria-pressed="true">DE</button><i>|</i>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button><i>|</i>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button><i>|</i>
+      <button type="button" data-lang="sq" aria-pressed="false">SQ</button><i>|</i>
+      <button type="button" data-lang="sr" aria-pressed="false">SR</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-tag" data-i18n="hero_k">Junges Paar aus Wien - für kleine Betriebe</p>
+        <h1>
+          <span class="l1" data-i18n="h1a">Wir machen</span>
+          <span class="l2" data-i18n="h1b">Websites</span>
+          <span class="l3" data-i18n-html="h1c">die <b>verkaufen.</b></span>
+        </h1>
+        <p class="lede" data-i18n="lede">Speisekarte oder Sortiment online, Bestellung direkt bei Ihnen, Kontakt per WhatsApp. Und ein einfaches Panel, mit dem Sie Preise, Fotos und Zeiten selbst ändern - ohne uns anzurufen.</p>
+        <p class="for-line"><span data-i18n="built_for">Gebaut für</span> <span class="rot" id="rotWord">Bäckereien</span></p>
+        <div class="cta-row">
+          <a class="btn main wa-link" id="ctaWhats" href="https://wa.me/4367762875062" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
+            <span data-i18n="cta_whats">WhatsApp an uns</span>
+          </a>
+          <a class="btn ghost" href="#arbeiten" data-i18n="cta_cases">Arbeiten ansehen</a>
+        </div>
+        <div class="hero-facts">
+          <span data-i18n-html="fact1"><b>300 €</b> Festpreis</span>
+          <span data-i18n="fact2">Panel inklusive</span>
+          <span data-i18n="fact3">DE - EN - PT - SQ - SR</span>
+        </div>
+      </div>
+      <div class="hero-phones" aria-hidden="true">
+        <div class="phone p-a"><div class="notch"></div><div class="screen">
+          <img src="assets/baquette-pao.jpg" alt="">
+          <div class="ui"><b>Bäckerei Baquette</b><small>Wien 1100</small><span class="pill" data-i18n="ui_order">Bestellen</span></div>
+        </div></div>
+        <div class="phone p-b"><div class="notch"></div><div class="screen">
+          <img src="assets/soko-cevapcici.jpg" alt="">
+          <div class="ui"><b>Soko Banja Grill</b><small>Wien 1100</small><span class="pill" data-i18n="ui_order2">Bestellen</span></div>
+        </div></div>
+        <div class="phone p-c"><div class="notch"></div><div class="screen">
+          <img src="assets/luana.jpg" alt="">
+          <div class="ui"><b>Luana Gadelha</b><small>Aveiro</small><span class="pill" data-i18n="ui_contact">Kontakt</span></div>
+        </div></div>
+        <div class="sticker" data-i18n-html="sticker">300 € <span class="serif">komplett</span></div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>Bäckerei Baquette <i>✦</i></span><span>Soko Banja Grill <i>✦</i></span>
+        <span>Luana Gadelha <i>✦</i></span><span data-i18n="mq1">Online-Bestellung</span><span><i>✦</i></span>
+        <span data-i18n="mq2">Panel inklusive</span><span><i>✦</i></span>
+        <span data-i18n="mq3">In der Sprache Ihrer Kunden</span><span><i>✦</i></span>
+      </div>
+    </div>
+  </div>
+
+  <section id="leistungen" class="wrap">
+    <div class="sec-head">
+      <p class="sec-k" data-i18n="spec_k">Leistungen</p>
+      <h2><span class="serif" data-i18n="spec_h1">Alles, was Ihr Betrieb</span><span class="display" data-i18n="spec_h2">online braucht</span></h2>
+      <p class="sec-sub" data-i18n="spec_sub">Tippen Sie auf eine Leistung und sehen Sie, was sie für Ihren Alltag bedeutet - und wo sie in unseren Arbeiten schon steckt.</p>
+    </div>
+    <div class="spec-card">
+      <div class="spec-pills" id="specPills" role="group" aria-label="Leistungen"></div>
+      <div class="spec-detail">
+        <div class="num" id="specNum">01</div>
+        <div>
+          <h3 id="specTitle"></h3>
+          <p id="specText"></p>
+          <p class="where" id="specWhere"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head">
+      <p class="sec-k" data-i18n="gal_k">Auf dem Handy</p>
+      <h2><span class="display" data-i18n="gal_h1">So sehen Ihre Kunden</span><span class="serif" data-i18n="gal_h2">Ihre Website</span></h2>
+      <p class="sec-sub" data-i18n="gal_sub">Jede Website wird zuerst fürs Handy gebaut, wo Ihre Kunden wirklich sind. Tippen Sie auf ein Handy, um den Fall zu sehen.</p>
+    </div>
+    <div class="phones-row">
+      <a href="#fall-baquette"><span class="phone"><span class="notch"></span><span class="screen" style="display:block">
+        <img src="assets/baquette-pao.jpg" alt="Brot der Bäckerei Baquette auf einer Handy-Website">
+        <span class="ui"><b>Baquette</b><small data-i18n="g1">Bäckerei - Wien</small></span></span></span>
+        <span class="cap">Bäckerei Baquette<small>DE EN SQ TR</small></span></a>
+      <a href="#fall-soko"><span class="phone"><span class="notch"></span><span class="screen" style="display:block">
+        <img src="assets/soko-cevapcici.jpg" alt="Ćevapčići des Soko Banja Grill auf einer Handy-Website">
+        <span class="ui"><b>Soko Grill</b><small data-i18n="g2">Grill - Wien</small></span></span></span>
+        <span class="cap">Soko Banja Grill<small>DE SR</small></span></a>
+      <a href="#fall-luana"><span class="phone"><span class="notch"></span><span class="screen" style="display:block">
+        <img src="assets/luana.jpg" alt="Luana Gadelha auf einer Handy-Website">
+        <span class="ui"><b>Luana</b><small data-i18n="g3">Psychologie - Aveiro</small></span></span></span>
+        <span class="cap">Luana Gadelha<small>PT</small></span></a>
+      <a href="#fall-baquette"><span class="phone"><span class="notch"></span><span class="screen" style="display:block">
+        <img src="assets/baquette-torte.jpg" alt="Beerenschnitte der Bäckerei Baquette zum Bestellen">
+        <span class="ui"><b>Baquette</b><small data-i18n="g4">Bestellung mit Anzahlung</small></span></span></span>
+        <span class="cap">Bäckerei Baquette<small data-i18n="g4b">50 % Anzahlung</small></span></a>
+      <a href="#fall-soko"><span class="phone"><span class="notch"></span><span class="screen" style="display:block">
+        <img src="assets/soko-pljeskavica.jpg" alt="Pljeskavica des Soko Banja Grill">
+        <span class="ui"><b>Soko Grill</b><small data-i18n="g5">Karte und Bestellung</small></span></span></span>
+        <span class="cap">Soko Banja Grill<small data-i18n="g5b">Ohne Provision</small></span></a>
+      <a href="#fall-luana"><span class="phone"><span class="notch"></span><span class="screen" style="display:block">
+        <img src="assets/luana-sobre.jpg" alt="Luana Gadelha mit einer Tasse bei ihren Büchern">
+        <span class="ui"><b>Luana</b><small data-i18n="g6">Kontakt per WhatsApp</small></span></span></span>
+        <span class="cap">Luana Gadelha<small data-i18n="g6b">Direkter Kontakt</small></span></a>
+    </div>
+  </section>
+
+  <section id="arbeiten" class="wrap">
+    <div class="sec-head">
+      <p class="sec-k" data-i18n="cases_k">Ausgewählte Arbeiten</p>
+      <h2><span class="serif" data-i18n="cases_h1">Drei Betriebe,</span><span class="display" data-i18n="cases_h2">drei eigene Welten</span></h2>
+      <p class="sec-sub" data-i18n="cases_sub">Beispiel-Konzepte mit echten Fotos und echten Produkten. Jeder Betrieb bekommt seine eigene Identität - keine Vorlage, die alle gleich aussehen lässt.</p>
+    </div>
+
+    <article class="case case-baq" id="fall-baquette">
+      <div class="case-grid">
+        <div class="case-media"><div class="phone"><div class="notch"></div><div class="screen">
+          <img src="assets/baquette-pao.jpg" alt="Frisches Brot aus dem Ofen der Bäckerei Baquette in Wien">
+          <div class="ui"><b>Bäckerei Baquette</b><small data-i18n="baq_ui">Wien 1100 - DE EN SQ TR</small><span class="pill" data-i18n="ui_order3">Bestellen</span></div>
+        </div></div></div>
+        <div>
+          <div class="case-meta"><span class="case-num">01</span>
+            <span class="case-place" data-i18n="baq_place">Wien 1100 - Bäckerei und Konditorei</span>
+            <span class="case-tag" data-i18n="tag">Beispiel-Konzept</span></div>
+          <h3 class="case-name">Bäckerei <em>Baquette</em></h3>
+          <p class="desc" data-i18n="baq_p">Familienbäckerei, die Bestellungen nur am Telefon und an der Theke annahm. Das Konzept macht daraus eine ruhige, elegante Website im Wiener Kaffeehaus-Ton, die die Bestellung gleich mit annimmt.</p>
+          <ul class="feats">
+            <li><b data-i18n="baq_f1t">Online-Bestellung mit Abholtermin</b><span data-i18n="baq_f1">Produkt, Größe, Datum und Filiale wählen, ohne Anruf.</span></li>
+            <li><b data-i18n="baq_f2t">50 % Anzahlung</b><span data-i18n="baq_f2">Hälfte bei der Bestellung, Hälfte bei der Abholung. Weniger Ausfälle, weniger Verschwendung.</span></li>
+            <li><b data-i18n="baq_f3t">Vier Sprachen</b><span data-i18n="baq_f3">Deutsch, Englisch, Albanisch und Türkisch - für die Kunden, die wirklich vor der Theke stehen.</span></li>
+            <li><b data-i18n="baq_f4t">Eigenes Panel mit Login</b><span data-i18n="baq_f4">Produkte, Fotos, Preise und Größen ändern. Bestellungen sehen und als bestätigt oder abgeholt markieren.</span></li>
+          </ul>
+          <a class="case-link" href="https://muse.ai/s/baquette-com-painel-ixk7pxnxwolxzxdxg/nAxPl9B-2gzzXcFn6F8jn6jQzKz_0SUno9hZEoxAnFY" target="_blank" rel="noopener" data-i18n="view">Beispiel ansehen</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="case case-soko flip" id="fall-soko">
+      <div class="case-grid">
+        <div class="case-media"><div class="phone"><div class="notch"></div><div class="screen">
+          <img src="assets/soko-cevapcici.jpg" alt="Ćevapčići mit roten Zwiebeln und Kajmak in offener Lepinja">
+          <div class="ui"><b>Soko Banja Grill</b><small data-i18n="soko_ui">Wien 1100 - DE SR</small><span class="pill" data-i18n="ui_order4">Bestellen</span></div>
+        </div></div></div>
+        <div>
+          <div class="case-meta"><span class="case-num">02</span>
+            <span class="case-place" data-i18n="soko_place">Wien 1100 - Serbischer Grill</span>
+            <span class="case-tag" data-i18n="tag2">Beispiel-Konzept</span></div>
+          <h3 class="case-name">Soko <em>Banja Grill</em></h3>
+          <p class="desc" data-i18n="soko_p">Grillrestaurant mit starken Gerichten und keiner eigenen Bestellmöglichkeit. Das Konzept: dunkel, ruhig, mit typografischem Logo und einer Karte, die man am Handy in Sekunden liest.</p>
+          <ul class="feats">
+            <li><b data-i18n="soko_f1t">Karte und Bestellung direkt</b><span data-i18n="soko_f1">Ohne Lieferplattform und ohne Provision. Die Bestellung geht direkt an den Betrieb.</span></li>
+            <li><b data-i18n="soko_f2t">Zwei Sprachen</b><span data-i18n="soko_f2">Deutsch und Serbisch, mit einem Tipp wechselbar.</span></li>
+            <li><b data-i18n="soko_f3t">Bestellung in drei Schritten</b><span data-i18n="soko_f3">Gericht wählen, Daten eingeben, Zusammenfassung mit Gesamtbetrag prüfen und senden.</span></li>
+            <li><b data-i18n="soko_f4t">Eigenes Panel</b><span data-i18n="soko_f4">Gerichte, Preise und Zeiten selbst pflegen, Bestellungen im Blick behalten.</span></li>
+          </ul>
+          <a class="case-link" href="https://muse.ai/s/soko-banja-grill-xgxc7rnxkbu7gxu/yNWS1o-CcyitNnkZNamQmYnPpzoX5DPgy_B9Syt4Igc" target="_blank" rel="noopener" data-i18n="view2">Beispiel ansehen</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="case case-lua" id="fall-luana">
+      <div class="case-grid">
+        <div class="case-media"><div class="phone"><div class="notch"></div><div class="screen">
+          <img src="assets/luana.jpg" alt="Luana Gadelha, Psychologin in Aveiro, mit einem Buch in den Händen">
+          <div class="ui"><b>Luana Gadelha</b><small data-i18n="lua_ui">Aveiro - PT</small><span class="pill" data-i18n="ui_contact2">Kontakt</span></div>
+        </div></div></div>
+        <div>
+          <div class="case-meta"><span class="case-num">03</span>
+            <span class="case-place" data-i18n="lua_place">Aveiro, Portugal - Psychologie</span>
+            <span class="case-tag" data-i18n="tag3">Beispiel-Konzept</span></div>
+          <h3 class="case-name">Luana <em>Gadelha</em></h3>
+          <p class="desc" data-i18n="lua_p">Psychologin für Schematherapie. Ihre alte Website war offline, der Kontakt lief nur über Instagram. Das Konzept bringt ihre Identität und den direkten Kontakt zurück.</p>
+          <ul class="feats">
+            <li><b data-i18n="lua_f1t">Ansatz ohne schweren Text</b><span data-i18n="lua_f1">Vertraute Sätze zeigen die Muster. Man erkennt sich wieder, bevor man schreibt.</span></li>
+            <li><b data-i18n="lua_f2t">Kontakt per WhatsApp</b><span data-i18n="lua_f2">Name, Anliegen und Nachricht fertig zusammengestellt, ohne E-Mail.</span></li>
+            <li><b data-i18n="lua_f3t">Ihre Identität</b><span data-i18n="lua_f3">Beige, Creme und sanftes Grün, echte Fotos, Portugiesisch aus Portugal.</span></li>
+          </ul>
+          <a class="case-link" href="https://muse.ai/s/site-luana-gadelha-xhp7pxoyu0nxrxl/sLB6kZ4gezvGbNhthrAs9hrEQ6ieqdoQAb0UbZLK7t8" target="_blank" rel="noopener" data-i18n="view3">Beispiel ansehen</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="ablauf" class="wrap">
+    <div class="sec-head">
+      <p class="sec-k" data-i18n="how_k">Ablauf</p>
+      <h2><span class="display" data-i18n="how_h1">In drei Schritten</span><span class="serif" data-i18n="how_h2">online</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3 data-i18n="s1t">Wir sprechen</h3>
+        <p data-i18n="s1p">Kurzes Gespräch mit uns über Ihren Betrieb: was Sie verkaufen, wer Ihre Kunden sind, was heute am meisten Arbeit macht. Auf Deutsch, Englisch oder Portugiesisch.</p></div>
+      <div class="step"><div class="n">2</div><h3 data-i18n="s2t">Sie sehen ein Beispiel</h3>
+        <p data-i18n="s2p">Wir bauen ein Konzept mit Ihren Fotos und Produkten, wie die drei Arbeiten oben. Sie sehen es, sagen, was anders soll, und entscheiden erst dann.</p></div>
+      <div class="step"><div class="n">3</div><h3 data-i18n="s3t">Übergabe mit Panel</h3>
+        <p data-i18n="s3p">Website online, Login in Ihren Händen und eine ruhige Erklärung, wie Sie ändern, was nötig ist. Mit oder ohne Wartung.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="duo">
+      <div>
+        <p class="sec-k" data-i18n="about_k">Wer wir sind</p>
+        <h2><span class="serif" data-i18n="about_h1">Ein junges Paar,</span><span class="display" data-i18n="about_h2">zwei Stärken</span></h2>
+      </div>
+      <div>
+        <p data-i18n="about_p">Wir sind ein junges Paar in Wien - Riegler Marinho - und haben unsere unterschiedlichen Fähigkeiten zusammengebracht. Ihr direkter Kontakt sind wir beide: Wir antworten und begleiten Sie gemeinsam vom ersten Gespräch bis zur Übergabe. Lucas hat seine Ausbildung im Verkauf gemacht (Einzelhandelskaufmann) und bringt den Blick für Kunden und Verkauf mit - er weiß aus dem Alltag, was Menschen brauchen, um sich zu entscheiden. Seine Frau ist Psychologin, in ihrer freien Zeit Webdesignerin und begeistert von KI: Sie gestaltet jede Website so, dass sie sich leicht anfühlt - wenige Schritte, klare Sprache, direkter Kontakt. Zusammen bauen wir für kleine Betriebe in Wien und online, in der Sprache Ihrer Kunden.</p>
+        <div class="people">
+          <div class="person">
+            <p class="p-name">Lucas</p>
+            <p class="p-role" data-i18n="card_l_role">Ausbildung im Verkauf - Kunden und Verkauf</p>
+            <p class="p-text" data-i18n="card_l_text">Einzelhandelskaufmann mit Erfahrung mit Kunden und Verkauf. Er hört zu und erklärt ohne Fachchinesisch - und begleitet Ihr Projekt gemeinsam mit seiner Frau, von der ersten Nachricht bis zur Übergabe.</p>
+          </div>
+          <div class="person">
+            <p class="p-name serif" data-i18n="card_s_name">Seine Frau</p>
+            <p class="p-role" data-i18n="card_s_role">Psychologin - Webdesign - KI</p>
+            <p class="p-text" data-i18n="card_s_text">Psychologin von Beruf, Webdesignerin aus Leidenschaft in ihrer freien Zeit und begeistert von KI. Sie denkt jede Website vom Menschen her: klar, ruhig und leicht zu bedienen. Sie ist von Anfang an mit im Gespräch, nicht erst am Ende.</p>
+          </div>
+        </div>
+        <p class="sig" data-i18n="about_sig">Riegler Marinho, Wien</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="preis" class="wrap">
+    <div class="sec-head">
+      <p class="sec-k" data-i18n="offer_k">Preis</p>
+      <h2><span class="display" data-i18n="offer_h1">Fester Preis.</span><span class="serif" data-i18n="offer_h2">keine Fußnoten</span></h2>
+      <p class="sec-sub" data-i18n="offer_sub">Ein Betrag für die Erstellung. Eine Monatsgebühr nur, wenn Sie gar nichts selbst machen wollen. Probieren Sie es aus:</p>
+    </div>
+    <div class="offer-toggle" role="group" aria-label="Wartung">
+      <button type="button" id="togNo" aria-pressed="true" data-i18n="tog_no">Nur Erstellung</button>
+      <button type="button" id="togYes" aria-pressed="false" data-i18n="tog_yes">Mit Wartung</button>
+    </div>
+    <div class="offer">
+      <div class="offer-col main">
+        <div class="amount">300 €</div>
+        <h3 data-i18n-html="o1_h">Erstellung, <span class="serif">Panel inklusive</span></h3>
+        <ul>
+          <li data-i18n="o1a">Website fürs Handy gebaut, wo Ihre Kunden sind.</li>
+          <li data-i18n="o1b">Login nur für Sie: Produkte, Fotos, Preise, Zeiten.</li>
+          <li data-i18n="o1c">Bestellungen und Anfragen geordnet an einem Ort.</li>
+          <li data-i18n="o1d">In den Sprachen Ihrer Kunden.</li>
+        </ul>
+      </div>
+      <div class="offer-col side off" id="maintCard">
+        <div class="amount">29 €<small data-i18n="per_month">/Monat</small></div>
+        <h3 data-i18n-html="o2_h">Wartung, <span class="serif">wirklich optional</span></h3>
+        <ul>
+          <li data-i18n="o2a">Hosting und Domain betreut, Website immer online.</li>
+          <li data-i18n="o2b">Backups und Hilfe, wenn etwas hängt.</li>
+          <li data-i18n="o2c">Kleine Änderungen machen wir für Sie.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="offer-total">
+      <span class="t-label" data-i18n="total_label">Ihre Kosten</span>
+      <span class="t-value" id="totalValue" data-i18n="total_no">300 € einmalig. Fertig.</span>
+    </div>
+    <p class="honest" data-i18n-html="honest"><b>Ohne Wartung geht es auch:</b> Sie nutzen das Panel selbst und zahlen nur Domain und Hosting. Die Wartung ist für alle, die null Arbeit wollen - nicht, um jemanden festzuhalten.</p>
+  </section>
+
+  <section id="faq" class="wrap">
+    <div class="sec-head">
+      <p class="sec-k" data-i18n="faq_k">Fragen</p>
+      <h2><span class="serif" data-i18n="faq_h1">Was Betriebe</span><span class="display" data-i18n="faq_h2">uns fragen</span></h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <button type="button" aria-expanded="false"><span data-i18n="q1">Muss ich die Wartung nehmen?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a1">Nein. Mit dem Panel ändern Sie Preise, Fotos und Zeiten selbst und zahlen nur Domain und Hosting. Die Wartung für 29 € im Monat ist für alle, die sich um gar nichts kümmern wollen.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" aria-expanded="false"><span data-i18n="q2">Kann ich Preise und Produkte selbst ändern?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a2">Ja, dafür ist das Panel da. Sie bekommen einen eigenen Login, sehen Ihre Bestellungen an einem Ort und ändern, was nötig ist - vom Handy aus, in wenigen Minuten.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" aria-expanded="false"><span data-i18n="q3">In welchen Sprachen geht das?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a3">In den Sprachen Ihrer Kunden. Unsere Arbeiten laufen schon auf Deutsch, Englisch, Portugiesisch, Albanisch, Türkisch und Serbisch - diese Seite hier können Sie oben in fünf Sprachen umschalten.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" aria-expanded="false"><span data-i18n="q4">Was, wenn mir das Beispiel nicht gefällt?</span><span class="plus" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p data-i18n="a4">Dann sagen Sie uns, was anders soll. Sie sehen zuerst ein Konzept mit Ihren Fotos und Produkten und entscheiden erst danach - so wie bei den drei Arbeiten oben.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="kontakt">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="sec-k" data-i18n="contact_k">Kontakt</p>
+        <h2><span class="display" data-i18n="contact_h1">Soll Ihre Website</span><span class="serif" data-i18n="contact_h2">auch verkaufen?</span></h2>
+        <p class="intro" data-i18n="contact_p">Schreiben Sie uns per WhatsApp oder rufen Sie an. Antwort direkt von uns, ohne Roboter und ohne Warteschleife.</p>
+        <div class="direct">
+          <a class="wa wa-link" href="https://wa.me/4367762875062" target="_blank" rel="noopener"><span data-i18n="wa_direct">WhatsApp - Riegler Marinho</span><small>+43 677 62875062</small></a>
+          <a class="call" href="tel:+4367762875062"><span data-i18n="call">Anrufen</span><small>+43 677 62875062</small></a>
+        </div>
+      </div>
+      <form id="waForm">
+        <label><span data-i18n="f_name">Ihr Name</span>
+          <input name="nome" required autocomplete="name" placeholder="Maria">
+        </label>
+        <label><span data-i18n="f_biz">Art des Betriebs</span>
+          <select name="tipo">
+            <option data-i18n="f_biz1">Bäckerei, Café oder Restaurant</option>
+            <option data-i18n="f_biz2">Grill oder Imbiss</option>
+            <option data-i18n="f_biz3">Praxis oder Gesundheitsdienst</option>
+            <option data-i18n="f_biz4">Anderer kleiner Betrieb</option>
+          </select>
+        </label>
+        <label><span data-i18n="f_msg">Was brauchen Sie?</span>
+          <textarea name="mensagem" required data-i18n-ph="f_msg_ph" placeholder="Z. B.: Ich möchte Bestellungen online annehmen und Preise selbst ändern."></textarea>
+        </label>
+        <button class="btn" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:20px;height:20px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
+          <span data-i18n="f_send">Per WhatsApp an uns senden</span>
+        </button>
+        <p class="form-note" data-i18n="f_note">Öffnet WhatsApp mit fertiger Nachricht. Nur noch auf Senden tippen.</p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="sig"><i>Riegler</i> Marinho</span>
+    <span data-i18n="foot">Websites für kleine Betriebe - Wien und online</span>
+    <span class="sig">Wien</span>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add("js");
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* marquee duplicate for seamless loop */
+var track = document.getElementById("marqueeTrack");
+track.innerHTML += track.innerHTML;
+
+/* rotating audience */
+var ROT = {
+  de:["Bäckereien","Grillrestaurants","Praxen","Cafés und Konditoreien"],
+  en:["bakeries","grill restaurants","practices","cafés and patisseries"],
+  pt:["padarias","restaurantes de grill","consultórios","cafés e pastelarias"],
+  sq:["furra buke","restorante grilli","ordinanca","kafene dhe ëmbëltore"],
+  sr:["pekare","roštilje","ordinacije","kafiće i poslastičarnice"]
+};
+var rotIdx = 0, rotLang = "de";
+var rotEl = document.getElementById("rotWord");
+function rotTick(){
+  rotIdx = (rotIdx + 1) % ROT[rotLang].length;
+  rotEl.classList.add("swap");
+  setTimeout(function(){
+    rotEl.textContent = ROT[rotLang][rotIdx];
+    rotEl.classList.remove("swap");
+  }, reduced ? 0 : 360);
+}
+if (!reduced) setInterval(rotTick, 2600);
+
+/* specialties */
+var SPEC = {
+de:[
+ {t:"Online-Bestellung",d:"Kunden wählen Produkt, Größe und Abholtermin direkt auf der Website - ohne Anruf, ohne Warteschleife, ohne Zettel an der Theke. Sie sehen jede Bestellung geordnet an einem Ort.",w:"Zu sehen bei: Baquette und Soko"},
+ {t:"Eigenes Panel",d:"Ein Login nur für Sie. Produkte, Fotos, Preise und Öffnungszeiten ändern Sie selbst vom Handy, in wenigen Minuten. Bestellungen als bestätigt oder abgeholt markieren inklusive.",w:"Zu sehen bei: Baquette und Soko"},
+ {t:"Mehrsprachig",d:"Ihre Website spricht die Sprache der Leute vor Ihrer Theke. Ein Tipp genügt, und Karte, Preise und Bestellung wechseln die Sprache mit.",w:"Zu sehen bei: Baquette (4 Sprachen) und Soko (2)"},
+ {t:"WhatsApp-Kontakt",d:"Ein Tipp, und der Kunde schreibt Ihnen direkt - mit Name und Anliegen schon fertig zusammengestellt. Kein E-Mail-Postfach, das niemand öffnet.",w:"Zu sehen bei: Luana Gadelha"},
+ {t:"Logo und Identität",d:"Jeder Betrieb bekommt seine eigene Welt: Farben, Schriften und Ton, die zu ihm passen. Keine Vorlage, bei der alle gleich aussehen.",w:"Zu sehen bei: allen drei Arbeiten"},
+ {t:"Handy zuerst",d:"Ihre Kunden kommen vom Handy. Darum wird jede Seite zuerst für den kleinen Bildschirm gebaut: große Fotos, klare Preise, Bestellung in drei Schritten.",w:"Zu sehen bei: allen drei Arbeiten"}
+],
+en:[
+ {t:"Online ordering",d:"Customers choose product, size and pickup time right on the website - no phone call, no hold music, no note on the counter. You see every order organised in one place.",w:"See it at: Baquette and Soko"},
+ {t:"Your own panel",d:"A login just for you. Change products, photos, prices and opening hours yourself from your phone, in a few minutes. Mark orders confirmed or collected included.",w:"See it at: Baquette and Soko"},
+ {t:"Multilingual",d:"Your website speaks the language of the people at your counter. One tap, and menu, prices and ordering switch language with it.",w:"See it at: Baquette (4 languages) and Soko (2)"},
+ {t:"WhatsApp contact",d:"One tap and the customer writes to you directly - name and request already assembled. No email inbox nobody opens.",w:"See it at: Luana Gadelha"},
+ {t:"Logo and identity",d:"Every business gets its own world: colours, type and tone that fit it. No template that makes everyone look the same.",w:"See it in: all three pieces of work"},
+ {t:"Phone first",d:"Your customers come from their phones. So every page is built for the small screen first: big photos, clear prices, ordering in three steps.",w:"See it in: all three pieces of work"}
+],
+pt:[
+ {t:"Encomenda online",d:"O cliente escolhe produto, tamanho e hora de recolha direto no site - sem telefonema, sem espera, sem papelinho ao balcão. Você vê cada encomenda organizada num só lugar.",w:"Veja em: Baquette e Soko"},
+ {t:"Painel próprio",d:"Um login só seu. Produtos, fotos, preços e horários você muda sozinho pelo telemóvel, em poucos minutos. Marcar encomendas como confirmadas ou entregues incluído.",w:"Veja em: Baquette e Soko"},
+ {t:"Várias línguas",d:"O seu site fala a língua de quem está ao seu balcão. Um toque e o cardápio, os preços e a encomenda trocam de língua juntos.",w:"Veja em: Baquette (4 línguas) e Soko (2)"},
+ {t:"Contacto no WhatsApp",d:"Um toque e o cliente escreve-lhe direto - com nome e pedido já montados. Sem caixa de email que ninguém abre.",w:"Veja em: Luana Gadelha"},
+ {t:"Logo e identidade",d:"Cada negócio ganha o seu próprio mundo: cores, fontes e tom que combinam com ele. Nada de modelo igual para todos.",w:"Veja em: os três casos"},
+ {t:"Telemóvel primeiro",d:"Os seus clientes vêm do telemóvel. Por isso cada página nasce para o ecrã pequeno: fotos grandes, preços claros, encomenda em três passos.",w:"Veja em: os três casos"}
+],
+sq:[
+ {t:"Porosi online",d:"Klientët zgjedhin produktin, madhësinë dhe terminin e marrjes direkt në faqe - pa telefonata, pa pritje, pa letra në banak. Ju shihni çdo porosi të rregulluar në një vend.",w:"Shikojeni te: Baquette dhe Soko"},
+ {t:"Paneli juaj",d:"Një hyrje vetëm për ju. Produkte, foto, çmime dhe orare i ndryshoni vetë nga telefoni, për pak minuta. Shënimi i porosive si të konfirmuara ose të marra i përfshirë.",w:"Shikojeni te: Baquette dhe Soko"},
+ {t:"Shumëgjuhëshe",d:"Faqja juaj flet gjuhën e njerëzve para banakut tuaj. Një prekje dhe menyja, çmimet dhe porosia ndërrojnë gjuhën bashkë.",w:"Shikojeni te: Baquette (4 gjuhë) dhe Soko (2)"},
+ {t:"Kontakt me WhatsApp",d:"Një prekje dhe klienti ju shkruan direkt - me emrin dhe kërkesën gati. Pa kuti email-i që nuk e hap askush.",w:"Shikojeni te: Luana Gadelha"},
+ {t:"Logo dhe identitet",d:"Çdo biznes merr botën e vet: ngjyra, shkronja dhe ton që i shkojnë. Pa shabllon që i bën të gjithë njësoj.",w:"Shikojeni te: të tre punët"},
+ {t:"Telefoni së pari",d:"Klientët tuaj vijnë nga telefoni. Prandaj çdo faqe ndërtohet së pari për ekranin e vogël: foto të mëdha, çmime të qarta, porosi në tre hapa.",w:"Shikojeni te: të tre punët"}
+],
+sr:[
+ {t:"Porudžbina online",d:"Mušterije biraju proizvod, veličinu i termin preuzimanja direktno na sajtu - bez poziva, bez čekanja, bez papirića na pultu. Svaku porudžbinu vidite sređenu na jednom mestu.",w:"Pogledajte kod: Baquette i Soko"},
+ {t:"Vaš panel",d:"Prijava samo za vas. Proizvode, fotografije, cene i radno vreme menjate sami sa telefona, za nekoliko minuta. Označavanje porudžbina kao potvrđenih ili preuzetih uključeno.",w:"Pogledajte kod: Baquette i Soko"},
+ {t:"Višejezično",d:"Vaš sajt govori jezik ljudi pred vašim pultom. Jedan dodir i meni, cene i porudžbina menjaju jezik zajedno.",w:"Pogledajte kod: Baquette (4 jezika) i Soko (2)"},
+ {t:"Kontakt preko WhatsApp-a",d:"Jedan dodir i mušterija vam piše direktno - ime i upit već spremni. Bez sandučeta e-pošte koje niko ne otvara.",w:"Pogledajte kod: Luana Gadelha"},
+ {t:"Logo i identitet",d:"Svaki biznis dobija svoj svet: boje, slova i ton koji mu pristaju. Bez šablona koji sve čini istima.",w:"Pogledajte kod: sva tri rada"},
+ {t:"Telefon na prvom mestu",d:"Vaše mušterije dolaze sa telefona. Zato se svaka stranica prvo pravi za mali ekran: velike fotografije, jasne cene, porudžbina u tri koraka.",w:"Pogledajte kod: sva tri rada"}
+]};
+var specLang = "de", specIdx = 0;
+var specPills = document.getElementById("specPills");
+function renderSpec(){
+  var items = SPEC[specLang];
+  specPills.innerHTML = "";
+  items.forEach(function(item, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = item.t;
+    b.setAttribute("aria-pressed", i === specIdx ? "true" : "false");
+    b.addEventListener("click", function(){ specIdx = i; renderSpec(); });
+    specPills.appendChild(b);
+  });
+  document.getElementById("specNum").textContent = "0" + (specIdx + 1);
+  document.getElementById("specTitle").textContent = items[specIdx].t;
+  document.getElementById("specText").textContent = items[specIdx].d;
+  document.getElementById("specWhere").textContent = items[specIdx].w;
+}
+renderSpec();
+
+/* offer toggle */
+var maint = false;
+var togNo = document.getElementById("togNo"), togYes = document.getElementById("togYes");
+var maintCard = document.getElementById("maintCard"), totalValue = document.getElementById("totalValue");
+function renderOffer(){
+  togNo.setAttribute("aria-pressed", maint ? "false" : "true");
+  togYes.setAttribute("aria-pressed", maint ? "true" : "false");
+  maintCard.classList.toggle("off", !maint);
+  var dict = I18N[document.documentElement.lang] || {};
+  var key = maint ? "total_yes" : "total_no";
+  totalValue.textContent = dict[key] !== undefined ? dict[key] : ORIGINALS[key];
+}
+togNo.addEventListener("click", function(){ maint = false; renderOffer(); });
+togYes.addEventListener("click", function(){ maint = true; renderOffer(); });
+
+/* faq */
+document.querySelectorAll(".faq-item").forEach(function(item){
+  var btn = item.querySelector("button"), body = item.querySelector(".faq-a");
+  btn.addEventListener("click", function(){
+    var open = item.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    body.style.maxHeight = open ? body.scrollHeight + "px" : "0px";
+  });
+});
+
+/* reveal on scroll */
+if ("IntersectionObserver" in window && !reduced){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
+}
+
+/* i18n */
+var I18N = {
+de:{},
+en:{
+ brand_sub:"Websites from Vienna",
+ nav_spec:"Services",nav_cases:"Work",nav_offer:"Price",nav_faq:"Questions",nav_contact:"Contact",
+ hero_k:"A young couple from Vienna - for small businesses",
+ h1a:"We build",h1b:"Websites",h1c:"that <b>sell.</b>",
+ lede:"Menu or range online, orders straight to you, contact on WhatsApp. And a simple panel to change prices, photos and hours yourself - without calling us.",
+ built_for:"Built for",cta_whats:"WhatsApp us",cta_cases:"See the work",
+ fact1:"<b>300 €</b> fixed price",fact2:"Panel included",fact3:"DE - EN - PT - SQ - SR",
+ ui_order:"Order",ui_order2:"Order",ui_order3:"Order",ui_order4:"Order",ui_contact:"Contact",ui_contact2:"Contact",
+ sticker:"300 € <span class=\"serif\">all in</span>",
+ mq1:"Online ordering",mq2:"Panel included",mq3:"In your customers' language",
+ spec_k:"Services",spec_h1:"Everything your business",spec_h2:"needs online",
+ spec_sub:"Tap a service and see what it means for your day - and where it already lives in our work.",
+ gal_k:"On the phone",gal_h1:"This is how customers see",gal_h2:"your website",
+ gal_sub:"Every website is built for the phone first, where your customers really are. Tap a phone to see the case.",
+ g1:"Bakery - Vienna",g2:"Grill - Vienna",g3:"Psychology - Aveiro",
+ g4:"Ordering with deposit",g4b:"50% deposit",g5:"Menu and ordering",g5b:"No commission",
+ g6:"Contact on WhatsApp",g6b:"Direct contact",
+ cases_k:"Selected work",cases_h1:"Three businesses,",cases_h2:"three worlds of their own",
+ cases_sub:"Sample concepts with real photos and real products. Every business gets its own identity - no template that makes everyone look the same.",
+ tag:"Sample concept",tag2:"Sample concept",tag3:"Sample concept",
+ view:"View the sample",view2:"View the sample",view3:"View the sample",
+ baq_ui:"Vienna 1100 - DE EN SQ TR",soko_ui:"Vienna 1100 - DE SR",lua_ui:"Aveiro - PT",
+ baq_place:"Vienna 1100 - Bakery and patisserie",
+ baq_p:"A family bakery that took orders only by phone and at the counter. The concept turns it into a calm, elegant website in a Viennese coffee-house tone, which takes the order as well.",
+ baq_f1t:"Online ordering with pickup time",baq_f1:"Choose product, size, date and branch, no phone call.",
+ baq_f2t:"50% deposit",baq_f2:"Half when ordering, half at pickup. Fewer no-shows, less waste.",
+ baq_f3t:"Four languages",baq_f3:"German, English, Albanian and Turkish - for the customers who really stand at the counter.",
+ baq_f4t:"Their own panel with login",baq_f4:"Change products, photos, prices and sizes. See orders and mark them confirmed or collected.",
+ soko_place:"Vienna 1100 - Serbian grill",
+ soko_p:"A grill restaurant with strong dishes and no way to order. The concept: dark, calm, with a typographic logo and a menu you read on your phone in seconds.",
+ soko_f1t:"Menu and ordering, direct",soko_f1:"No delivery platform, no commission. The order goes straight to the business.",
+ soko_f2t:"Two languages",soko_f2:"German and Serbian, switched with one tap.",
+ soko_f3t:"Ordering in three steps",soko_f3:"Choose the dish, enter your details, check the summary with the total and send.",
+ soko_f4t:"Their own panel",soko_f4:"Maintain dishes, prices and hours yourself, keep orders in view.",
+ lua_place:"Aveiro, Portugal - Psychology",
+ lua_p:"Schema therapy psychologist. Her old website was down, contact ran through Instagram alone. The concept brings back her identity and direct contact.",
+ lua_f1t:"The approach, without heavy text",lua_f1:"Familiar phrases show the patterns. People recognise themselves before writing.",
+ lua_f2t:"Contact on WhatsApp",lua_f2:"Name, request and message ready assembled, no email.",
+ lua_f3t:"Her identity",lua_f3:"Beige, cream and soft green, real photos, European Portuguese.",
+ how_k:"Process",how_h1:"Online in three",how_h2:"steps",
+ s1t:"We talk",s1p:"A short conversation with us about your business: what you sell, who your customers are, what takes the most work today. In German, English or Portuguese.",
+ s2t:"You see a sample",s2p:"We build a concept with your photos and products, like the three pieces of work above. You see it, say what should change, and only then decide.",
+ s3t:"Handover with panel",s3p:"Website live, login in your hands and a calm explanation of how to change what you need. With or without maintenance.",
+ about_k:"Who we are",about_h1:"A young couple,",about_h2:"two strengths",
+ about_p:"We are a young couple in Vienna - Riegler Marinho - and we brought our different skills together. Your direct contact is the two of us: we both reply and we both accompany you from the first conversation to handover. Lucas did his Ausbildung in sales and retail (Einzelhandelskaufmann) and brings the eye for customers and selling - he knows from everyday work what people need to make a decision. His wife is a psychologist, a web designer in her free time and passionate about AI: she shapes every website so it feels easy - few steps, clear language, direct contact. Together we build for small businesses in Vienna and online, in your customers' language.",
+ card_l_role:"Ausbildung in sales - customers and selling",
+ card_l_text:"Retail sales specialist (Einzelhandelskaufmann) with experience in customers and selling. He listens and explains without jargon - and accompanies your project together with his wife, from the first message to handover.",
+ card_s_name:"His wife",card_s_role:"Psychologist - web design - AI",
+ card_s_text:"A psychologist by profession, a web designer by passion in her free time and enthusiastic about AI. She thinks of every website from the person's side: clear, calm and easy to use. She is in the conversation from the start, not only at the end.",
+ about_sig:"Riegler Marinho, Vienna",
+ offer_k:"Price",offer_h1:"Fixed price.",offer_h2:"no footnotes",
+ offer_sub:"One amount for creation. A monthly fee only if you want to do nothing yourself. Try it:",
+ tog_no:"Creation only",tog_yes:"With maintenance",
+ o1_h:"Creation, <span class=\"serif\">panel included</span>",
+ o1a:"Website built for the phone, where your customers are.",
+ o1b:"Login only for you: products, photos, prices, hours.",
+ o1c:"Orders and enquiries organised in one place.",
+ o1d:"In your customers' languages.",
+ per_month:"/month",o2_h:"Maintenance, <span class=\"serif\">truly optional</span>",
+ o2a:"Hosting and domain looked after, site always online.",
+ o2b:"Backups and help when something gets stuck.",
+ o2c:"Small changes done by us for you.",
+ total_label:"Your cost",total_no:"300 € once. Done.",
+ total_yes:"300 € + 29 €/month = 648 € in the first year",
+ honest:"<b>No maintenance works too:</b> you use the panel yourself and pay only for domain and hosting. Maintenance is for people who want zero work - not to lock anyone in.",
+ faq_k:"Questions",faq_h1:"What businesses",faq_h2:"ask us",
+ q1:"Do I have to take maintenance?",
+ a1:"No. With the panel you change prices, photos and hours yourself and pay only for domain and hosting. Maintenance at 29 € a month is for people who want to think about nothing at all.",
+ q2:"Can I change prices and products myself?",
+ a2:"Yes, that is what the panel is for. You get your own login, see your orders in one place and change what you need - from your phone, in a few minutes.",
+ q3:"Which languages are possible?",
+ a3:"Your customers' languages. Our work already runs in German, English, Portuguese, Albanian, Turkish and Serbian - and this page switches between five languages at the top.",
+ q4:"What if I don't like the sample?",
+ a4:"Then tell us what should change. You first see a concept with your photos and products and only decide afterwards - just like the three pieces of work above.",
+ contact_k:"Contact",contact_h1:"Should your website",contact_h2:"sell too?",
+ contact_p:"Message us on WhatsApp or call. A direct reply from us, no robots and no hold music.",
+ call:"Call",f_name:"Your name",f_biz:"Type of business",
+ f_biz1:"Bakery, café or restaurant",f_biz2:"Grill or snack bar",f_biz3:"Practice or health service",f_biz4:"Another small business",
+ f_msg:"What do you need?",f_msg_ph:"E.g.: I want to take orders online and change prices myself.",
+ f_send:"Send to us on WhatsApp",f_note:"Opens WhatsApp with the message ready. Just tap send.",
+ foot:"Websites for small businesses - Vienna and online"
+},
+pt:{
+ brand_sub:"Sites de Viena",
+ nav_spec:"Serviços",nav_cases:"Casos",nav_offer:"Preço",nav_faq:"Perguntas",nav_contact:"Contacto",
+ hero_k:"Casal jovem de Viena - para pequenos negócios",
+ h1a:"Fazemos",h1b:"Sites",h1c:"que <b>vendem.</b>",
+ lede:"Cardápio ou produtos online, encomenda direta consigo, contacto no WhatsApp. E um painel simples para você mudar preços, fotos e horários sozinho - sem nos telefonar.",
+ built_for:"Feito para",cta_whats:"WhatsApp para nós",cta_cases:"Ver os casos",
+ fact1:"<b>300 €</b> preço fechado",fact2:"Painel incluído",fact3:"DE - EN - PT - SQ - SR",
+ ui_order:"Encomendar",ui_order2:"Encomendar",ui_order3:"Encomendar",ui_order4:"Encomendar",ui_contact:"Contacto",ui_contact2:"Contacto",
+ sticker:"300 € <span class=\"serif\">completo</span>",
+ mq1:"Encomenda online",mq2:"Painel incluído",mq3:"Na língua dos seus clientes",
+ spec_k:"Serviços",spec_h1:"Tudo o que o seu negócio",spec_h2:"precisa online",
+ spec_sub:"Toque num serviço e veja o que ele muda no seu dia - e onde ele já existe nos nossos casos.",
+ gal_k:"No telemóvel",gal_h1:"É assim que os clientes veem",gal_h2:"o seu site",
+ gal_sub:"Cada site nasce primeiro para o telemóvel, onde os seus clientes estão de verdade. Toque num telemóvel para ver o caso.",
+ g1:"Padaria - Viena",g2:"Grill - Viena",g3:"Psicologia - Aveiro",
+ g4:"Encomenda com entrada",g4b:"Entrada de 50%",g5:"Cardápio e encomenda",g5b:"Sem comissão",
+ g6:"Contacto no WhatsApp",g6b:"Contacto direto",
+ cases_k:"Casos selecionados",cases_h1:"Três negócios,",cases_h2:"três mundos próprios",
+ cases_sub:"Conceitos de amostra com fotos e produtos reais. Cada negócio ganha a sua própria identidade - nada de modelo igual para todos.",
+ tag:"Conceito de amostra",tag2:"Conceito de amostra",tag3:"Conceito de amostra",
+ view:"Ver a amostra",view2:"Ver a amostra",view3:"Ver a amostra",
+ baq_ui:"Viena 1100 - DE EN SQ TR",soko_ui:"Viena 1100 - DE SR",lua_ui:"Aveiro - PT",
+ baq_place:"Viena 1100 - Padaria e pastelaria",
+ baq_p:"Padaria de família que recebia encomendas só por telefone e ao balcão. O conceito transforma-a num site calmo e elegante, no tom dos cafés vienenses, que também recebe a encomenda.",
+ baq_f1t:"Encomenda online com hora de recolha",baq_f1:"Produto, tamanho, data e filial, sem telefonemas.",
+ baq_f2t:"Entrada de 50%",baq_f2:"Metade na encomenda, metade na recolha. Menos faltas, menos desperdício.",
+ baq_f3t:"Quatro línguas",baq_f3:"Alemão, inglês, albanês e turco - para os clientes que estão mesmo ao balcão.",
+ baq_f4t:"Painel próprio com login",baq_f4:"Mudar produtos, fotos, preços e tamanhos. Ver encomendas e marcar confirmado ou entregue.",
+ soko_place:"Viena 1100 - Grill sérvio",
+ soko_p:"Restaurante de grill com pratos fortes e sem forma de encomendar. O conceito: escuro, calmo, com logo tipográfica e um cardápio que se lê no telemóvel em segundos.",
+ soko_f1t:"Cardápio e encomenda direta",soko_f1:"Sem plataforma de entrega e sem comissão. A encomenda vai direta ao negócio.",
+ soko_f2t:"Duas línguas",soko_f2:"Alemão e sérvio, troca com um toque.",
+ soko_f3t:"Encomenda em três passos",soko_f3:"Escolher o prato, preencher os dados, rever o resumo com o total e enviar.",
+ soko_f4t:"Painel próprio",soko_f4:"Atualizar pratos, preços e horários sozinho, encomendas sempre à vista.",
+ lua_place:"Aveiro, Portugal - Psicologia",
+ lua_p:"Psicóloga de terapia do esquema. O site antigo estava fora do ar, o contacto dependia só do Instagram. O conceito devolve a identidade dela e o contacto direto.",
+ lua_f1t:"A abordagem, sem texto pesado",lua_f1:"Frases familiares mostram os padrões. A pessoa reconhece-se antes de escrever.",
+ lua_f2t:"Contacto no WhatsApp",lua_f2:"Nome, pedido e mensagem já montados, sem abrir email.",
+ lua_f3t:"A identidade dela",lua_f3:"Bege, creme e verde suave, fotos reais, português de Portugal.",
+ how_k:"Como funciona",how_h1:"Online em três",how_h2:"passos",
+ s1t:"Conversamos",s1p:"Conversa curta connosco sobre o seu negócio: o que vende, quem são os clientes, o que hoje dá mais trabalho. Em alemão, inglês ou português.",
+ s2t:"Você vê uma amostra",s2p:"Montamos um conceito com as suas fotos e produtos, como os três casos acima. Você vê, diz o que muda e só depois decide.",
+ s3t:"Entrega com painel",s3p:"Site no ar, login nas suas mãos e uma explicação calma de como mudar o que precisar. Com ou sem manutenção.",
+ about_k:"Quem somos",about_h1:"Um casal jovem,",about_h2:"habilidades diferentes",
+ about_p:"Somos um casal jovem em Viena - Riegler Marinho - e juntámos habilidades diferentes. O seu contacto direto somos nós os dois: respondemos e acompanhamos juntos, da primeira conversa à entrega. O Lucas fez a Ausbildung em vendas e comércio (Einzelhandelskaufmann) e traz o olhar para clientes e vendas - sabe, do dia a dia, o que as pessoas precisam para decidir. A mulher dele é psicóloga, web designer no tempo livre e apaixonada por IA: desenha cada site para ser leve de usar - poucos passos, linguagem clara, contacto direto. Juntos, fazemos sites para pequenos negócios em Viena e online, na língua dos seus clientes.",
+ card_l_role:"Ausbildung em vendas - clientes e vendas",
+ card_l_text:"Comercial de retalho (Einzelhandelskaufmann) com experiência em clientes e vendas. Ele ouve e explica sem jargão - e acompanha o seu projeto junto com a mulher dele, da primeira mensagem à entrega.",
+ card_s_name:"A mulher dele",card_s_role:"Psicóloga - web design - IA",
+ card_s_text:"Psicóloga de profissão, web designer por paixão no tempo livre e apaixonada por IA. Pensa cada site a partir da pessoa: claro, calmo e fácil de usar. Está na conversa desde o início, não só no fim.",
+ about_sig:"Riegler Marinho, Viena",
+ offer_k:"Preço",offer_h1:"Preço fechado.",offer_h2:"sem letras pequenas",
+ offer_sub:"Um valor para criar. Mensalidade só se você não quiser fazer nada sozinho. Experimente:",
+ tog_no:"Só criação",tog_yes:"Com manutenção",
+ o1_h:"Criação, <span class=\"serif\">painel incluído</span>",
+ o1a:"Site feito para o telemóvel, onde os seus clientes estão.",
+ o1b:"Login só seu: produtos, fotos, preços, horários.",
+ o1c:"Encomendas e pedidos organizados num só lugar.",
+ o1d:"Nas línguas dos seus clientes.",
+ per_month:"/mês",o2_h:"Manutenção, <span class=\"serif\">opcional de verdade</span>",
+ o2a:"Hospedagem e domínio cuidados, site sempre no ar.",
+ o2b:"Cópias de segurança e ajuda quando algo travar.",
+ o2c:"Alterações pequenas feitas por nós.",
+ total_label:"O seu custo",total_no:"300 € uma vez. Pronto.",
+ total_yes:"300 € + 29 €/mês = 648 € no primeiro ano",
+ honest:"<b>Sem manutenção também funciona:</b> você usa o painel sozinho e paga só domínio e hospedagem. A manutenção é para quem quer zero trabalho - não para prender ninguém.",
+ faq_k:"Perguntas",faq_h1:"O que os negócios",faq_h2:"nos perguntam",
+ q1:"Preciso de contratar a manutenção?",
+ a1:"Não. Com o painel você muda preços, fotos e horários sozinho e paga só domínio e hospedagem. A manutenção de 29 € por mês é para quem não quer pensar em nada.",
+ q2:"Posso mudar preços e produtos sozinho?",
+ a2:"Sim, é para isso que o painel existe. Você recebe um login próprio, vê as encomendas num só lugar e muda o que precisar - pelo telemóvel, em poucos minutos.",
+ q3:"Em que línguas dá para fazer?",
+ a3:"Nas línguas dos seus clientes. Os nossos casos já funcionam em alemão, inglês, português, albanês, turco e sérvio - e esta página troca entre cinco línguas no topo.",
+ q4:"E se eu não gostar da amostra?",
+ a4:"Então diga-nos o que deve mudar. Primeiro você vê um conceito com as suas fotos e produtos e só depois decide - como nos três casos acima.",
+ contact_k:"Contacto",contact_h1:"O seu site também",contact_h2:"devia vender?",
+ contact_p:"Escreva-nos no WhatsApp ou ligue. Resposta direta nossa, sem robôs e sem espera.",
+ call:"Telefonar",f_name:"O seu nome",f_biz:"Tipo de negócio",
+ f_biz1:"Padaria, café ou restaurante",f_biz2:"Grill ou snack-bar",f_biz3:"Consultório ou serviço de saúde",f_biz4:"Outro pequeno negócio",
+ f_msg:"O que você precisa?",f_msg_ph:"Ex.: quero receber encomendas online e mudar os preços sozinho.",
+ f_send:"Enviar para nós pelo WhatsApp",f_note:"Abre o WhatsApp com a mensagem pronta. É só carregar em enviar.",
+ foot:"Sites para pequenos negócios - Viena e online"
+},
+sq:{
+ brand_sub:"Faqe nga Vjena",
+ nav_spec:"Shërbimet",nav_cases:"Punët",nav_offer:"Çmimi",nav_faq:"Pyetjet",nav_contact:"Kontakti",
+ hero_k:"Çift i ri nga Vjena - për biznese të vogla",
+ h1a:"Bëjmë",h1b:"Faqe",h1c:"që <b>shesin.</b>",
+ lede:"Menyja ose asortimenti online, porosia direkt te ju, kontakti me WhatsApp. Dhe një panel i thjeshtë, me të cilin ndryshoni vetë çmimet, fotot dhe oraret - pa na telefonuar.",
+ built_for:"Ndërtuar për",cta_whats:"WhatsApp tek ne",cta_cases:"Shikoni punët",
+ fact1:"<b>300 €</b> çmim fiks",fact2:"Paneli i përfshirë",fact3:"DE - EN - PT - SQ - SR",
+ ui_order:"Porosit",ui_order2:"Porosit",ui_order3:"Porosit",ui_order4:"Porosit",ui_contact:"Kontakti",ui_contact2:"Kontakti",
+ sticker:"300 € <span class=\"serif\">komplet</span>",
+ mq1:"Porosi online",mq2:"Paneli i përfshirë",mq3:"Në gjuhën e klientëve tuaj",
+ spec_k:"Shërbimet",spec_h1:"Gjithçka që biznesi juaj",spec_h2:"ka nevojë online",
+ spec_sub:"Prekni një shërbim dhe shikoni çfarë ndryshon në ditën tuaj - dhe ku ekziston tashmë në punët tona.",
+ gal_k:"Në telefon",gal_h1:"Kështu e shohin klientët",gal_h2:"faqen tuaj",
+ gal_sub:"Çdo faqe ndërtohet së pari për telefonin, ku janë vërtet klientët tuaj. Prekni një telefon për të parë rastin.",
+ g1:"Furrë buke - Vjenë",g2:"Grill - Vjenë",g3:"Psikologji - Aveiro",
+ g4:"Porosi me parapagim",g4b:"Parapagim 50%",g5:"Menuja dhe porosia",g5b:"Pa komision",
+ g6:"Kontakt me WhatsApp",g6b:"Kontakt direkt",
+ cases_k:"Punë të zgjedhura",cases_h1:"Tre biznese,",cases_h2:"tre botë të vetat",
+ cases_sub:"Koncepte shembull me foto dhe produkte të vërteta. Çdo biznes merr identitetin e vet - pa shabllon që i bën të gjithë njësoj.",
+ tag:"Koncept shembull",tag2:"Koncept shembull",tag3:"Koncept shembull",
+ view:"Shikoni shembullin",view2:"Shikoni shembullin",view3:"Shikoni shembullin",
+ baq_ui:"Vjenë 1100 - DE EN SQ TR",soko_ui:"Vjenë 1100 - DE SR",lua_ui:"Aveiro - PT",
+ baq_place:"Vjenë 1100 - Furrë buke dhe ëmbëltore",
+ baq_p:"Furrë familjare që pranonte porosi vetëm me telefon dhe në banak. Koncepti e kthen në një faqe të qetë dhe elegante, në tonin e kafeneve vjeneze, që pranon edhe porosinë.",
+ baq_f1t:"Porosi online me termin marrjeje",baq_f1:"Produkti, madhësia, data dhe filiali, pa telefonata.",
+ baq_f2t:"Parapagim 50%",baq_f2:"Gjysma në porosi, gjysma në marrje. Më pak mungesa, më pak shpërdorim.",
+ baq_f3t:"Katër gjuhë",baq_f3:"Gjermanisht, anglisht, shqip dhe turqisht - për klientët që qëndrojnë vërtet para banakut.",
+ baq_f4t:"Paneli juaj me hyrje",baq_f4:"Ndryshoni produkte, foto, çmime dhe madhësi. Shikoni porositë dhe shënojini të konfirmuara ose të marra.",
+ soko_place:"Vjenë 1100 - Grill serb",
+ soko_p:"Restorant grilli me pjata të forta dhe pa mundësi porosie. Koncepti: i errët, i qetë, me logo tipografike dhe menu që lexohet në telefon për pak sekonda.",
+ soko_f1t:"Menuja dhe porosia direkt",soko_f1:"Pa platformë dërgese dhe pa komision. Porosia shkon direkt te biznesi.",
+ soko_f2t:"Dy gjuhë",soko_f2:"Gjermanisht dhe serbisht, ndërrohen me një prekje.",
+ soko_f3t:"Porosia në tre hapa",soko_f3:"Zgjidhni pjatën, shkruani të dhënat, kontrolloni përmbledhjen me totalin dhe dërgoni.",
+ soko_f4t:"Paneli juaj",soko_f4:"Mirëmbani vetë pjatat, çmimet dhe oraret, mbani porositë nën kontroll.",
+ lua_place:"Aveiro, Portugali - Psikologji",
+ lua_p:"Psikologe e terapisë së skemës. Faqja e saj e vjetër ishte jashtë funksionit, kontakti bëhej vetëm me Instagram. Koncepti kthen identitetin e saj dhe kontaktin direkt.",
+ lua_f1t:"Qasja pa tekst të rëndë",lua_f1:"Fjali të njohura tregojnë modelet. Njeriu e njeh veten para se të shkruajë.",
+ lua_f2t:"Kontakti me WhatsApp",lua_f2:"Emri, kërkesa dhe mesazhi gati, pa email.",
+ lua_f3t:"Identiteti i saj",lua_f3:"Bezhë, krem dhe e gjelbër e butë, foto të vërteta, portugalisht e Portugalisë.",
+ how_k:"Si funksionon",how_h1:"Online në tre",how_h2:"hapa",
+ s1t:"Flasim",s1p:"Bisedë e shkurtër me ne për biznesin tuaj: çfarë shisni, kush janë klientët, çfarë ju merr më shumë punë sot. Gjermanisht, anglisht ose portugalisht.",
+ s2t:"Shikoni një shembull",s2p:"Ndërtojmë një koncept me fotot dhe produktet tuaja, si tre punët më lart. E shikoni, thoni çfarë duhet ndryshe dhe vendosni vetëm atëherë.",
+ s3t:"Dorëzimi me panel",s3p:"Faqja online, hyrja në duart tuaja dhe shpjegim i qetë si të ndryshoni çfarë duhet. Me ose pa mirëmbajtje.",
+ about_k:"Kush jemi",about_h1:"Një çift i ri,",about_h2:"dy forca",
+ about_p:"Jemi një çift i ri në Vjenë - Riegler Marinho - dhe kemi bashkuar aftësitë tona të ndryshme. Kontakti juaj direkt jemi ne të dy: përgjigjemi dhe ju shoqërojmë së bashku, nga biseda e parë deri te dorëzimi. Lucas ka bërë Ausbildung në shitje dhe tregti (Einzelhandelskaufmann) dhe sjell syrin për klientët dhe shitjen - e di nga puna e përditshme çfarë u duhet njerëzve për të vendosur. Gruaja e tij është psikologe, web dizajnere në kohën e lirë dhe e apasionuar pas inteligjencës artificiale: ajo e formon çdo faqe që të duket e lehtë - pak hapa, gjuhë e qartë, kontakt direkt. Së bashku ndërtojmë për biznese të vogla në Vjenë dhe online, në gjuhën e klientëve tuaj.",
+ card_l_role:"Ausbildung në shitje - klientë dhe shitje",
+ card_l_text:"Specialist shitjeje me pakicë (Einzelhandelskaufmann) me përvojë me klientë dhe shitje. Ai dëgjon dhe shpjegon pa zhargon - dhe e shoqëron projektin tuaj së bashku me gruan e tij, nga mesazhi i parë deri te dorëzimi.",
+ card_s_name:"Gruaja e tij",card_s_role:"Psikologe - web dizajn - IA",
+ card_s_text:"Psikologe me profesion, web dizajnere nga pasioni në kohën e lirë dhe e apasionuar pas inteligjencës artificiale. Ajo e mendon çdo faqe nga ana e njeriut: e qartë, e qetë dhe e lehtë për t'u përdorur. Ajo është në bisedë që nga fillimi, jo vetëm në fund.",
+ about_sig:"Riegler Marinho, Vjenë",
+ offer_k:"Çmimi",offer_h1:"Çmim fiks.",offer_h2:"pa shënime të vogla",
+ offer_sub:"Një shumë për krijimin. Pagesë mujore vetëm nëse nuk doni të bëni asgjë vetë. Provoni:",
+ tog_no:"Vetëm krijimi",tog_yes:"Me mirëmbajtje",
+ o1_h:"Krijimi, <span class=\"serif\">paneli i përfshirë</span>",
+ o1a:"Faqe e ndërtuar për telefonin, ku janë klientët tuaj.",
+ o1b:"Hyrje vetëm për ju: produkte, foto, çmime, orare.",
+ o1c:"Porositë dhe kërkesat të rregulluara në një vend.",
+ o1d:"Në gjuhët e klientëve tuaj.",
+ per_month:"/muaj",o2_h:"Mirëmbajtja, <span class=\"serif\">vërtet opsionale</span>",
+ o2a:"Hosting dhe domeni të kujdesura, faqja gjithmonë online.",
+ o2b:"Kopje rezervë dhe ndihmë kur diçka ngec.",
+ o2c:"Ndryshimet e vogla i bëjmë ne për ju.",
+ total_label:"Kostoja juaj",total_no:"300 € një herë. Kaq.",
+ total_yes:"300 € + 29 €/muaj = 648 € në vitin e parë",
+ honest:"<b>Edhe pa mirëmbajtje funksionon:</b> përdorni vetë panelin dhe paguani vetëm domenin dhe hostingun. Mirëmbajtja është për ata që duan zero punë - jo për të mbajtur askënd peng.",
+ faq_k:"Pyetjet",faq_h1:"Çfarë na pyesin",faq_h2:"bizneset",
+ q1:"A duhet ta marr mirëmbajtjen?",
+ a1:"Jo. Me panelin ndryshoni vetë çmimet, fotot dhe oraret dhe paguani vetëm domenin dhe hostingun. Mirëmbajtja 29 € në muaj është për ata që nuk duan të mendojnë për asgjë.",
+ q2:"A mund t'i ndryshoj vetë çmimet dhe produktet?",
+ a2:"Po, për këtë është paneli. Merrni hyrjen tuaj, shihni porositë në një vend dhe ndryshoni çfarë duhet - nga telefoni, për pak minuta.",
+ q3:"Në cilat gjuhë bëhet?",
+ a3:"Në gjuhët e klientëve tuaj. Punët tona funksionojnë tashmë gjermanisht, anglisht, portugalisht, shqip, turqisht dhe serbisht - dhe kjo faqe ndërrohet lart në pesë gjuhë.",
+ q4:"Po nëse nuk më pëlqen shembulli?",
+ a4:"Atëherë na thoni çfarë duhet ndryshe. Së pari shikoni një koncept me fotot dhe produktet tuaja dhe vendosni vetëm pas - si te tre punët më lart.",
+ contact_k:"Kontakti",contact_h1:"A duhet edhe faqja juaj",contact_h2:"të shesë?",
+ contact_p:"Na shkruani në WhatsApp ose telefononi. Përgjigje direkt nga ne, pa robotë dhe pa pritje.",
+ call:"Telefononi",f_name:"Emri juaj",f_biz:"Lloji i biznesit",
+ f_biz1:"Furrë buke, kafene ose restorant",f_biz2:"Grill ose fast-food",f_biz3:"Ordinancë ose shërbim shëndetësor",f_biz4:"Biznes tjetër i vogël",
+ f_msg:"Çfarë ju nevojitet?",f_msg_ph:"P.sh.: Dua të pranoj porosi online dhe të ndryshoj vetë çmimet.",
+ f_send:"Na dërgoni me WhatsApp",f_note:"Hap WhatsApp-in me mesazhin gati. Vetëm shtypni Dërgo.",
+ foot:"Faqe për biznese të vogla - Vjenë dhe online"
+},
+sr:{
+ brand_sub:"Sajtovi iz Beča",
+ nav_spec:"Usluge",nav_cases:"Radovi",nav_offer:"Cena",nav_faq:"Pitanja",nav_contact:"Kontakt",
+ hero_k:"Mlad par iz Beča - za male biznise",
+ h1a:"Pravimo",h1b:"Sajtove",h1c:"koji <b>prodaju.</b>",
+ lede:"Meni ili asortiman online, porudžbina direktno kod vas, kontakt preko WhatsApp-a. I jednostavan panel kojim sami menjate cene, fotografije i radno vreme - bez da nas zovete.",
+ built_for:"Napravljeno za",cta_whats:"WhatsApp nama",cta_cases:"Pogledajte radove",
+ fact1:"<b>300 €</b> fiksna cena",fact2:"Panel uključen",fact3:"DE - EN - PT - SQ - SR",
+ ui_order:"Poruči",ui_order2:"Poruči",ui_order3:"Poruči",ui_order4:"Poruči",ui_contact:"Kontakt",ui_contact2:"Kontakt",
+ sticker:"300 € <span class=\"serif\">komplet</span>",
+ mq1:"Porudžbina online",mq2:"Panel uključen",mq3:"Na jeziku vaših mušterija",
+ spec_k:"Usluge",spec_h1:"Sve što vašem biznisu",spec_h2:"treba online",
+ spec_sub:"Dodirnite uslugu i pogledajte šta menja u vašem danu - i gde već postoji u našim radovima.",
+ gal_k:"Na telefonu",gal_h1:"Ovako mušterije vide",gal_h2:"vaš sajt",
+ gal_sub:"Svaki sajt se prvo pravi za telefon, gde su vaše mušterije zaista. Dodirnite telefon da vidite slučaj.",
+ g1:"Pekara - Beč",g2:"Roštilj - Beč",g3:"Psihologija - Aveiro",
+ g4:"Porudžbina sa avansom",g4b:"Avans 50%",g5:"Meni i porudžbina",g5b:"Bez provizije",
+ g6:"Kontakt preko WhatsApp-a",g6b:"Direktan kontakt",
+ cases_k:"Izabrani radovi",cases_h1:"Tri biznisa,",cases_h2:"tri svoja sveta",
+ cases_sub:"Primeri koncepata sa pravim fotografijama i proizvodima. Svaki biznis dobija svoj identitet - bez šablona koji sve čini istima.",
+ tag:"Primer koncepta",tag2:"Primer koncepta",tag3:"Primer koncepta",
+ view:"Pogledajte primer",view2:"Pogledajte primer",view3:"Pogledajte primer",
+ baq_ui:"Beč 1100 - DE EN SQ TR",soko_ui:"Beč 1100 - DE SR",lua_ui:"Aveiro - PT",
+ baq_place:"Beč 1100 - Pekara i poslastičarnica",
+ baq_p:"Porodična pekara koja je porudžbine primala samo telefonom i na pultu. Koncept je pretvara u miran, elegantan sajt u tonu bečkih kafana, koji prima i porudžbinu.",
+ baq_f1t:"Porudžbina online sa terminom preuzimanja",baq_f1:"Proizvod, veličina, datum i filijala, bez poziva.",
+ baq_f2t:"Avans 50%",baq_f2:"Polovina pri porudžbini, polovina pri preuzimanju. Manje nedolazaka, manje bacanja.",
+ baq_f3t:"Četiri jezika",baq_f3:"Nemački, engleski, albanski i turski - za mušterije koje zaista stoje pred pultom.",
+ baq_f4t:"Vaš panel sa prijavom",baq_f4:"Menjajte proizvode, fotografije, cene i veličine. Vidite porudžbine i označite ih kao potvrđene ili preuzete.",
+ soko_place:"Beč 1100 - Srpski roštilj",
+ soko_p:"Restoran roštilja sa jakim jelima i bez mogućnosti poručivanja. Koncept: taman, miran, sa tipografskim logom i menijem koji se na telefonu čita za nekoliko sekundi.",
+ soko_f1t:"Meni i porudžbina direktno",soko_f1:"Bez platforme za dostavu i bez provizije. Porudžbina ide direktno biznisu.",
+ soko_f2t:"Dva jezika",soko_f2:"Nemački i srpski, menjaju se jednim dodirom.",
+ soko_f3t:"Porudžbina u tri koraka",soko_f3:"Izaberite jelo, unesite podatke, proverite pregled sa ukupnim iznosom i pošaljite.",
+ soko_f4t:"Vaš panel",soko_f4:"Sami održavajte jela, cene i radno vreme, držite porudžbine pod kontrolom.",
+ lua_place:"Aveiro, Portugal - Psihologija",
+ lua_p:"Psiholog shema terapije. Njen stari sajt nije radio, kontakt je išao samo preko Instagrama. Koncept vraća njen identitet i direktan kontakt.",
+ lua_f1t:"Pristup bez teškog teksta",lua_f1:"Poznate rečenice pokazuju obrasce. Čovek se prepozna pre nego što napiše.",
+ lua_f2t:"Kontakt preko WhatsApp-a",lua_f2:"Ime, upit i poruka spremni, bez e-pošte.",
+ lua_f3t:"Njen identitet",lua_f3:"Bež, krem i nežna zelena, prave fotografije, portugalski iz Portugala.",
+ how_k:"Kako radi",how_h1:"Online u tri",how_h2:"koraka",
+ s1t:"Razgovaramo",s1p:"Kratak razgovor sa nama o vašem biznisu: šta prodajete, ko su mušterije, šta danas uzima najviše posla. Na nemačkom, engleskom ili portugalskom.",
+ s2t:"Vidite primer",s2p:"Pravimo koncept sa vašim fotografijama i proizvodima, kao tri rada iznad. Vidite ga, kažete šta treba drugačije i tek onda odlučujete.",
+ s3t:"Predaja sa panelom",s3p:"Sajt online, prijava u vašim rukama i mirno objašnjenje kako da menjate šta treba. Sa održavanjem ili bez.",
+ about_k:"Ko smo mi",about_h1:"Mlad par,",about_h2:"dve snage",
+ about_p:"Mi smo mlad par u Beču - Riegler Marinho - i spojili smo različite veštine. Vaš direktan kontakt smo nas dvoje: oboje odgovaramo i zajedno vas pratimo od prvog razgovora do predaje. Lucas je završio Ausbildung u prodaji i trgovini (Einzelhandelskaufmann) i donosi oko za mušterije i prodaju - iz svakodnevnog rada zna šta ljudima treba da bi se odlučili. Njegova supruga je psiholog, web dizajner u slobodno vreme i zaljubljena u veštačku inteligenciju: svaki sajt oblikuje tako da deluje lako - malo koraka, jasan jezik, direktan kontakt. Zajedno pravimo sajtove za male biznise u Beču i online, na jeziku vaših mušterija.",
+ card_l_role:"Ausbildung u prodaji - mušterije i prodaja",
+ card_l_text:"Prodavac u maloprodaji (Einzelhandelskaufmann) sa iskustvom sa mušterijama i prodajom. Sluša i objašnjava bez žargona - i vaš projekat prati zajedno sa suprugom, od prve poruke do predaje.",
+ card_s_name:"Njegova supruga",card_s_role:"Psiholog - web dizajn - AI",
+ card_s_text:"Psiholog po profesiji, web dizajner iz strasti u slobodno vreme i zaljubljena u veštačku inteligenciju. Svaki sajt osmišljava od čoveka: jasan, miran i lak za korišćenje. U razgovoru je od početka, ne samo na kraju.",
+ about_sig:"Riegler Marinho, Beč",
+ offer_k:"Cena",offer_h1:"Fiksna cena.",offer_h2:"bez sitnih slova",
+ offer_sub:"Jedan iznos za izradu. Mesečna naknada samo ako ne želite ništa sami da radite. Probajte:",
+ tog_no:"Samo izrada",tog_yes:"Sa održavanjem",
+ o1_h:"Izrada, <span class=\"serif\">panel uključen</span>",
+ o1a:"Sajt napravljen za telefon, gde su vaše mušterije.",
+ o1b:"Prijava samo za vas: proizvodi, fotografije, cene, radno vreme.",
+ o1c:"Porudžbine i upiti sređeni na jednom mestu.",
+ o1d:"Na jezicima vaših mušterija.",
+ per_month:"/mesečno",o2_h:"Održavanje, <span class=\"serif\">zaista opciono</span>",
+ o2a:"Hosting i domen zbrinuti, sajt uvek online.",
+ o2b:"Rezervne kopije i pomoć kad nešto zapne.",
+ o2c:"Male izmene radimo mi za vas.",
+ total_label:"Vaš trošak",total_no:"300 € jednom. Gotovo.",
+ total_yes:"300 € + 29 €/mesečno = 648 € u prvoj godini",
+ honest:"<b>Radi i bez održavanja:</b> sami koristite panel i plaćate samo domen i hosting. Održavanje je za one koji žele nula posla - ne da nekoga zadrži.",
+ faq_k:"Pitanja",faq_h1:"Šta nas biznisi",faq_h2:"pitaju",
+ q1:"Moram li da uzmem održavanje?",
+ a1:"Ne. Sa panelom sami menjate cene, fotografije i radno vreme i plaćate samo domen i hosting. Održavanje od 29 € mesečno je za one koji ne žele ni o čemu da misle.",
+ q2:"Mogu li sam da menjam cene i proizvode?",
+ a2:"Da, za to panel i postoji. Dobijate svoju prijavu, vidite porudžbine na jednom mestu i menjate šta treba - sa telefona, za nekoliko minuta.",
+ q3:"Na kojim jezicima može?",
+ a3:"Na jezicima vaših mušterija. Naši radovi već rade na nemačkom, engleskom, portugalskom, albanskom, turskom i srpskom - a ova stranica se gore menja u pet jezika.",
+ q4:"Šta ako mi se primer ne svidi?",
+ a4:"Onda nam recite šta treba drugačije. Prvo vidite koncept sa vašim fotografijama i proizvodima i tek onda odlučujete - kao kod tri rada iznad.",
+ contact_k:"Kontakt",contact_h1:"Treba li i vaš sajt",contact_h2:"da prodaje?",
+ contact_p:"Pišite nam na WhatsApp ili pozovite. Odgovor direktno od nas, bez robota i bez čekanja.",
+ call:"Pozovite",f_name:"Vaše ime",f_biz:"Vrsta biznisa",
+ f_biz1:"Pekara, kafić ili restoran",f_biz2:"Roštilj ili brza hrana",f_biz3:"Ordinacija ili zdravstvena usluga",f_biz4:"Drugi mali biznis",
+ f_msg:"Šta vam treba?",f_msg_ph:"Npr.: Želim da primam porudžbine online i sam menjam cene.",
+ f_send:"Pošaljite nam preko WhatsApp-a",f_note:"Otvara WhatsApp sa spremnom porukom. Samo pritisnite Pošalji.",
+ foot:"Sajtovi za male biznise - Beč i online"
+}};
+
+var ORIGINALS = {};
+document.querySelectorAll("[data-i18n]").forEach(function(el){ ORIGINALS[el.getAttribute("data-i18n")] = el.textContent; });
+document.querySelectorAll("[data-i18n-html]").forEach(function(el){ ORIGINALS[el.getAttribute("data-i18n-html")] = el.innerHTML; });
+document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ ORIGINALS[el.getAttribute("data-i18n-ph")] = el.getAttribute("placeholder"); });
+ORIGINALS.total_yes = "300 € + 29 €/Monat = 648 € im ersten Jahr";
+
+var WA_INTRO = {
+ de:"Hallo zusammen, ich möchte eine Website für meinen Betrieb.",
+ en:"Hi there, I would like a website for my business.",
+ pt:"Olá, quero um site para o meu negócio.",
+ sq:"Përshëndetje, dua një faqe interneti për biznesin tim.",
+ sr:"Zdravo, želim sajt za moj biznis."
+};
+function setLang(lang){
+  var dict = I18N[lang] || {};
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    el.textContent = dict[k] !== undefined ? dict[k] : ORIGINALS[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-html");
+    el.innerHTML = dict[k] !== undefined ? dict[k] : ORIGINALS[k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-ph");
+    el.setAttribute("placeholder", dict[k] !== undefined ? dict[k] : ORIGINALS[k]);
+  });
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+  });
+  document.documentElement.lang = lang;
+  document.querySelectorAll(".wa-link").forEach(function(a){
+    a.href = "https://wa.me/4367762875062?text=" + encodeURIComponent(WA_INTRO[lang] || WA_INTRO.de);
+  });
+  rotLang = lang; rotIdx = 0;
+  rotEl.textContent = ROT[lang][0];
+  specLang = lang;
+  renderSpec();
+  renderOffer();
+  document.querySelectorAll(".faq-item.open .faq-a").forEach(function(body){
+    body.style.maxHeight = body.scrollHeight + "px";
+  });
+}
+document.querySelectorAll(".langs button").forEach(function(b){
+  b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+});
+setLang("de");
+document.addEventListener("DOMContentLoaded", function(){ setLang(document.documentElement.lang || "de"); });
+
+document.getElementById("waForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = new FormData(e.target);
+  var lang = document.documentElement.lang || "de";
+  var labels = {
+    de:["Name","Betrieb","Ich brauche"], en:["Name","Business","I need"],
+    pt:["Nome","Negócio","Preciso"], sq:["Emri","Biznesi","Më nevojitet"],
+    sr:["Ime","Biznis","Treba mi"]
+  }[lang] || ["Name","Betrieb","Ich brauche"];
+  var msg = (WA_INTRO[lang] || WA_INTRO.de) + "\n" + labels[0] + ": " + f.get("nome") +
+            "\n" + labels[1] + ": " + f.get("tipo") +
+            "\n" + labels[2] + ": " + f.get("mensagem");
+  window.open("https://wa.me/4367762875062?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+</script>
+
+<div class="mobile-bar">
+  <a class="wa wa-link" href="https://wa.me/4367762875062" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
+    <span data-i18n="cta_whats">WhatsApp an uns</span>
+  </a>
+  <a class="price" href="#preis"><span data-i18n="nav_offer">Preis</span></a>
+</div>
+</body>
+</html>
